@@ -1,0 +1,128 @@
+[
+ {
+  "repo": "meshery/meshery",
+  "id": 27093,
+  "title": "[UI] Fix empty operation when installing from the Adapters page",
+  "merged": false,
+  "date": "2026-12-27"
+ },
+ {
+  "repo": "meshery/meshery",
+  "id": 26995,
+  "title": "[Server] Save adapter operation results without an open event stream",
+  "merged": true,
+  "date": "2026-12-26"
+ },
+ {
+  "repo": "meshery/meshery",
+  "id": 26919,
+  "title": "[Server] Clear removed Secret values from the MeshSync database",
+  "merged": true,
+  "date": "2026-12-26"
+ },
+ {
+  "repo": "pipe-cd/pipecd",
+  "id": 7899,
+  "title": "Keep Istio traffic split during multi-cluster primary rollout",
+  "merged": false,
+  "date": "2026-12-25"
+ },
+ {
+  "repo": "meshery/meshsync",
+  "id": 821,
+  "title": "[MeshSync] Stop retrying live updates that are too big",
+  "merged": false,
+  "date": "2026-12-24"
+ },
+ {
+  "repo": "meshery/meshsync",
+  "id": 818,
+  "title": "[MeshSync] Limit snapshot batches by size",
+  "merged": false,
+  "date": "2026-12-24"
+ },
+ {
+  "repo": "CCExtractor/ccextractor",
+  "id": 1721,
+  "title": "fix: MCC encoder 16-bit sequence",
+  "merged": true,
+  "date": "2025-12-15"
+ },
+ {
+  "repo": "keploy/keploy",
+  "id": 2852,
+  "title": "feat: Allow setting nested config options like filters and bypassRules via CLI flags",
+  "merged": false,
+  "date": "2025-07-27"
+ },
+ {
+  "repo": "gofr-dev/gofr",
+  "id": 2051,
+  "title": "Elasticsearch migration",
+  "merged": true,
+  "date": "2025-07-22"
+ },
+ {
+  "repo": "gofr-dev/website",
+  "id": 167,
+  "title": "Fix quick links navigation",
+  "merged": true,
+  "date": "2025-06-25"
+ },
+ {
+  "repo": "stdlib-js/stdlib",
+  "id": 6527,
+  "title": "feat: add support for accessor arrays and refactor `stats/base/stdevwd`",
+  "merged": true,
+  "date": "2025-07-05"
+ },
+ {
+  "repo": "stdlib-js/stdlib",
+  "id": 6399,
+  "title": "chore: fix JavaScript lint errors  #6383",
+  "merged": false,
+  "date": "2025-03-26"
+ },
+ {
+  "repo": "pinterest/querybook",
+  "id": 1472,
+  "title": "docs: documentation typo https",
+  "merged": true,
+  "date": "2024-08-13"
+ },
+ {
+  "repo": "pinterest/querybook",
+  "id": 1466,
+  "title": "fix: Pin NumPy version to <2.0.0 to avoid breaking changes",
+  "merged": true,
+  "date": "2024-06-24"
+ },
+ {
+  "repo": "oppia/oppia",
+  "id": 20540,
+  "title": "Fix #20506 : Unable to navigate to the second page by clicking on the number ",
+  "merged": true,
+  "date": "2024-06-27"
+ },
+ {
+  "repo": "vitessio/vitess",
+  "id": 16038,
+  "title": "test: Replace t.fatalf with testify require",
+  "merged": true,
+  "date": "2024-06-14"
+ },
+ {
+  "repo": "oppia/oppia",
+  "id": 20351,
+  "title": "fixed #20269 Feedback form allowing more character",
+  "merged": true,
+  "date": "2024-08-08"
+ },
+ {
+  "repo": "internetarchive/openlibrary",
+  "id": 7729,
+  "title": "Moving to single password field for registration",
+  "merged": true,
+  "date": "2024-02-13"
+ }
+]

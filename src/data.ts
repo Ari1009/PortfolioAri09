@@ -1,0 +1,154 @@
+// Everything the site says about me. The game and the résumé both read from here.
+
+export const me = {
+  name: 'Arihant Pal',
+  role: 'Software Engineer',
+  age: 20,
+  place: 'Mumbai, India',
+  intro: 'I build backends in Go and PostgreSQL: payments, live vehicle tracking and invoicing.',
+  speaks: 'English, Hindi and some Japanese',
+  offline: 'Drawing, anime, games and the gym',
+  email: 'arihant0pal@gmail.com',
+  github: 'https://github.com/Ari1009',
+  linkedin: 'https://www.linkedin.com/in/arihant-pal-2b8714228/',
+  leetcode: 'https://leetcode.com/Ari09/',
+};
+
+export const skills: Record<string, string[]> = {
+  Languages: ['Go', 'Python', 'TypeScript', 'SQL', 'C++'],
+  Backend: ['Gin', 'GORM', 'Node.js', 'REST APIs', 'Webhooks', 'OAuth2'],
+  Data: ['PostgreSQL', 'PostGIS', 'Redis', 'MongoDB', 'SQLite', 'Elasticsearch', 'Qdrant'],
+  Cloud: ['AWS', 'Docker', 'Linux', 'Nginx', 'GitHub Actions'],
+  Frontend: ['React', 'Next.js', 'Tailwind CSS'],
+};
+
+export interface Job { org: string; role: string; place: string; dates: string; points: string[] }
+
+export const faze: Job = {
+  org: 'Faze', role: 'Software Engineer', place: 'Mumbai', dates: 'Dec 2025 to now',
+  points: [
+    'Own the Go and PostgreSQL backend of a cab and hotel-transport platform on AWS: booking, pricing, fleet and billing, with 150+ database migrations.',
+    'Made Razorpay payments capture only once when the app, a webhook and a recovery job all report the same payment.',
+    'Built live vehicle tracking on Redis Streams that switches to the driver’s phone when the car’s GPS goes stale.',
+    'Cut GPS distance error from 10.5% to under 1% on three replayed road-test trips.',
+    'Load-tested trip tracking with a Go tool I built: 1,000 simulated trips at once, about 11,000 GPS points a second, 75 ms p95 writes and no failures.',
+    'Built GST e-invoicing with credit notes and gap-free invoice numbers, tested with 50 parallel requests.',
+    'Found why half the GPS readings went missing in a road test: a second service had joined the same Redis consumer group.',
+    'Built the staff dashboard in Next.js and TypeScript, with live trip updates over Server-Sent Events.',
+  ],
+};
+
+export const gofr: Job = {
+  org: 'GoFr', role: 'Open Source Contributor', place: 'Remote', dates: 'Jun to Jul 2025',
+  points: [
+    'Taught GoFr, an open-source Go framework, to run Elasticsearch migrations. Merged with 1,526 new lines across 13 files.',
+    'Each finished migration is recorded in an index under its own number, so running it twice can’t apply it twice.',
+    'Tested it with mocks and with Elasticsearch in Docker, then wrote the documentation and examples.',
+  ],
+};
+
+export const internships: Job[] = [
+  {
+    org: 'Burgan Bank', role: 'SDE Intern', place: 'Kuwait', dates: 'May to Jul 2024',
+    points: [
+      'Built a GDPR cookie consent system. Every choice is saved in a secure cookie, and every change lands in an audit log.',
+      'Sent Python out to read 15+ websites with Selenium and BeautifulSoup, so nobody had to copy data by hand.',
+      'Built dashboards on REST APIs that show trends in real time.',
+    ],
+  },
+  {
+    org: 'United Business Group', role: 'Data Analyst Intern', place: 'Kuwait', dates: 'Dec 2023 to Jan 2024',
+    points: [
+      'Turned scanned paper into searchable records with Tesseract OCR and loaded them into the document system.',
+      'Automated the recurring financial reports with Pandas and OpenPyXL.',
+      'Set up Spark clusters on AWS EC2 for batch jobs.',
+    ],
+  },
+];
+
+export const allPulls = 'https://github.com/search?q=is%3Apr+is%3Amerged+author%3AAri1009&type=pullrequests';
+
+export interface Project { id: string; name: string; kind: string; line: string; /** One caption per picture: id.webp, id-2.webp and so on. */ shots: string[]; about: string; hard: string; built: string[]; tech: string[]; links: [string, string][] }
+
+export const projects: Project[] = [
+  {
+    id: 'caffeinosine', name: 'Caffeinosine', kind: 'Client shop, built alone', line: 'A full online shop for a coffee brand, with an owner app.',
+    shots: ['Home page', 'The three coffees', 'A product page', 'A page about how instant coffee is made'],
+    about: 'A coffee brand in India wanted to sell online without monthly platform fees. I built the whole shop: storefront, checkout, order tracking and an owner app that runs from a phone.',
+    hard: 'Two people can try to buy the last jar at the same moment. Stock changes in one step, so only one order goes through, and a repeated payment message can’t create a second order.',
+    built: ['The owner signs in with a passkey, not a password.', 'Every release is tried on a copy of the live database first, and rolls back if it fails.', '85 automated tests cover stock, orders and payments.', 'The shop is live and orders open soon. Payments run in Razorpay’s test mode for now.'],
+    tech: ['Next.js', 'TypeScript', 'SQLite', 'Razorpay', 'AWS', 'GitHub Actions'], links: [['Visit the shop', 'https://caffeinosinecoffee.in']],
+  },
+  {
+    id: 'lexisort', name: 'LexiSort', kind: 'AI email inbox', line: 'Sorts your email and finds messages by meaning.',
+    shots: ['What LexiSort does', 'A summary and key points for each email', 'The summary sits above the email', 'Dates from emails land in a calendar'],
+    about: 'An inbox that sums up each email, sorts it by topic and priority, and lets you search by meaning. Search “travel plans” and it finds the flight booking.',
+    hard: 'Normal search needs the same words. LexiSort turns every email into numbers that capture its meaning, stores them in Qdrant, and finds the closest ones to your question.',
+    built: ['Signs in to Gmail with OAuth2.', 'Stored emails are encrypted with AES-256-GCM.', 'Drafts replies and turns emails into calendar events.'],
+    tech: ['Next.js', 'TypeScript', 'Qdrant', 'Prisma', 'Redis', 'Docker'], links: [['Watch the demo', 'https://www.youtube.com/watch?v=JgoY0KaWlcQ'], ['Code', 'https://github.com/Ari1009/LexiSort']],
+  },
+  {
+    id: 'frontdesk', name: 'Frontdesk', kind: 'AI voice receptionist', line: 'Answers a salon’s phone, and asks a person when unsure.',
+    shots: ['Questions waiting for a person'],
+    about: 'Answers calls for a salon that is too busy to pick up. It handles prices and opening hours by voice.',
+    hard: 'An AI that guesses is worse than no answer. When it isn’t sure, it asks a person on a dashboard, then remembers the reply for the next caller.',
+    built: ['A Python voice agent on LiveKit.', 'A FastAPI and PostgreSQL backend that tracks questions and answers.', 'A Next.js dashboard for the person who helps.'],
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'LiveKit', 'Next.js'], links: [['Code', 'https://github.com/Ari1009/Frontdesk']],
+  },
+  {
+    id: 'courseflow', name: 'CourseFlow', kind: 'AI course maker', line: 'Builds a course on anything and adapts to your answers.',
+    shots: ['Your courses and progress', 'What to learn next', 'A chat with the AI tutor', 'Practice projects for a course'],
+    about: 'Type what you want to learn and your level. It builds a course with lessons and quizzes, and tracks how far you’ve come.',
+    hard: 'A fixed course can’t know what you find difficult. After each quiz, the AI reads your answers and changes what comes next.',
+    built: ['Language models write the roadmap and the quizzes.', 'Progress dashboards update live with Supabase.', 'Roadmaps are drawn as diagrams with Mermaid.'],
+    tech: ['React', 'Node.js', 'Supabase', 'PostgreSQL', 'Groq'], links: [['Open CourseFlow', 'https://courseflow-rosy.vercel.app'], ['Watch the demo', 'https://www.youtube.com/watch?v=khp38b4z5MU'], ['Code', 'https://github.com/Ari1009/CourseFlow']],
+  },
+  {
+    id: 'sumistration', name: 'Sumistration', kind: 'My art, as a manga', line: 'A gallery of my drawings, laid out like a manga.',
+    shots: ['The cover', 'Phone wallpapers', 'Laptop wallpapers', 'Profile pictures'],
+    about: 'My drawings in a gallery laid out like a manga, with panels, sound effects and a pen that leaves ink behind it.',
+    hard: 'Lots of large pictures usually means a slow phone. Each one is cut into several sizes when the site is built, so a phone only loads what it can show.',
+    built: ['No database, so nothing can fall asleep or break.', 'The ink trail and effects switch off for people who prefer less motion.'],
+    tech: ['React', 'TypeScript', 'Vite', 'sharp'], links: [['See the art', 'https://sumistration.vercel.app'], ['Code', 'https://github.com/Ari1009/Sumistration']],
+  },
+  {
+    id: 'devtab', name: 'DevTab', kind: 'Browser new tab', line: 'GitHub, LeetCode and tech news on every new tab.',
+    shots: ['The whole new tab', 'A year of GitHub activity', 'Articles and LeetCode stats'],
+    about: 'A new tab page for Chrome and Firefox that shows a developer’s day: GitHub activity, LeetCode stats, Hacker News and more. Every box can be dragged and resized.',
+    hard: 'Everyone wants a different layout. DevTab remembers where you put each box, even after the browser closes, without needing a server.',
+    built: ['Reads the GitHub, LeetCode, Hacker News, Dev.to and Stack Overflow APIs straight from the browser.', 'The layout is saved on your own computer.', 'It’s my most-starred project on this page.'],
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'], links: [['Code', 'https://github.com/Ari1009/DevTab']],
+  },
+  {
+    id: 'gitit', name: 'Gitit', kind: 'GitHub issue finder', line: 'Open issues from many repositories in one list.',
+    shots: ['Matching issues from a repository', 'Adding a repository and its labels'],
+    about: 'Follow issues from many GitHub repositories in one list. Add a repository, pick the labels you care about, and see only the open issues that match.',
+    hard: 'Contributors have to check every project one by one. Gitit asks GitHub for just the labels you chose in each repository, then puts the answers together.',
+    built: ['Uses GitHub’s GraphQL API.', 'Every repository has its own labels.', 'You need your own GitHub token to load issues.'],
+    tech: ['React', 'JavaScript', 'GraphQL', 'Tailwind CSS'], links: [['Open Gitit', 'https://gitit.vercel.app'], ['Code', 'https://github.com/Ari1009/Gitit']],
+  },
+  {
+    id: 'unicodegrid', name: 'Unicode Grid', kind: 'Live multiplayer board', line: 'A board that everyone online fills in together.',
+    shots: ['The shared board', 'Picking a square, with three players online', 'Going back through the history'],
+    about: 'A shared 10 by 10 board. Everyone online sees each new character the moment it’s placed, and you can look back at how the board filled up.',
+    hard: 'A browser can’t be trusted to follow the rules. The server checks every move and its waiting time before anyone else sees it.',
+    built: ['Socket.IO sends each move to every player.', 'A history view goes back second by second.', 'Shows how many players are online.'],
+    tech: ['React', 'TypeScript', 'Node.js', 'Express', 'Socket.IO'], links: [['Code', 'https://github.com/Ari1009/Gamitar']],
+  },
+  {
+    id: 'yorozuya', name: 'Yorozuya', kind: 'My blog', line: 'My articles on Go, Linux and TypeScript.',
+    shots: ['Light theme', 'Dark theme', 'An article with code', 'Another article'],
+    about: 'Where I write about programming: Go concurrency, SSH keys, shell scripts, and TypeScript for React.',
+    hard: 'I wanted to write in plain text files and still get a fast site. Articles are MDX files that turn into pages when the site is built.',
+    built: ['Light and dark themes.', 'Tags on every article.', 'Comments through Giscus.'],
+    tech: ['Next.js', 'TypeScript', 'MDX', 'Contentlayer'], links: [['Read the blog', 'https://yorozuya-jade.vercel.app'], ['Code', 'https://github.com/Ari1009/yorozuya']],
+  },
+];
+
+export const education = { degree: 'B.Tech, Computer Science & Engineering', school: 'National Institute of Technology, Silchar', dates: '2021 to 2025' };
+
+export const wins = [
+  'LeetCode Knight, top 3.14% in the world',
+  '1st place, GDSC Explore hackathon',
+  'National finalist, Dark Patterns Buster Hackathon (Government of India)',
+];
