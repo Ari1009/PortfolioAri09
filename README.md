@@ -23,7 +23,7 @@ Live at https://ari1009.vercel.app
 | G | Contact |
 | B | The same story as a side-scrolling game |
 
-My resume is `public/Arihant-Pal-Resume.pdf`. Replace that file to update it.
+`/resume` has my work on one page. Its download button gives `public/Arihant-Pal-Resume.pdf`; replace that file to update it.
 
 ## Run it
 
