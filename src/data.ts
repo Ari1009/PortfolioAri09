@@ -91,6 +91,15 @@ export const projects: Project[] = [
     tech: ['Next.js', 'TypeScript', 'SQLite', 'Razorpay', 'AWS', 'GitHub Actions'], links: [['Visit the shop', 'https://caffeinosinecoffee.in']],
   },
   {
+    id: 'rowlaw', name: 'rowlaw', kind: 'Open-source Go tool', line: 'Learns the rules in a database, and stops AI agents from breaking them.',
+    shots: ['What rowlaw does', 'The rules it found in a test shop', 'It stops a change and asks', 'The AI explains why nothing was saved'],
+    video: ['/rowlaw-demo.mp4', 'A real session in Claude Code on a test shop, with the waiting shortened.'],
+    about: 'AI agents can now change databases. The change can be valid and the data still wrong, like an order marked paid with no payment. rowlaw reads the data, works out the rules it follows, and undoes any change that breaks one unless a person agrees.',
+    hard: 'Some patterns are only luck. rowlaw shuffles the rows and tests each guess again. If it holds just as well for shuffled data, it was a coincidence and gets dropped.',
+    built: ['Found all 15 rules hidden in a test shop.', 'With the links between tables removed from three public databases, it found 35 of 42 again.', 'Every change is tried first, checked, then saved or undone as a whole.', 'Works with AI apps through MCP, in automated tests, and as a Go package.', 'It’s early. It reads whole tables on every change and hasn’t been tried on a very large database.'],
+    tech: ['Go', 'PostgreSQL', 'MCP', 'Docker', 'GitHub Actions'], links: [['Code', 'https://github.com/Ari1009/rowlaw'], ['Go package', 'https://pkg.go.dev/github.com/Ari1009/rowlaw']],
+  },
+  {
     id: 'frontdesk', name: 'Frontdesk', kind: 'AI voice receptionist', line: 'Answers a salon’s phone by voice. Handled 64 of 68 test questions correctly.',
     shots: ['A caller waits while a person types the answer', 'Answers the AI has learned'],
     video: ['/frontdesk-call.mp4', 'A real recording of the app. The AI hears, decides and speaks live. The caller’s voice is computer-generated.'],
