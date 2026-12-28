@@ -1,0 +1,122 @@
+import type { ReactNode } from 'react';
+import celestial from '../art/celestial.webp';
+import ice from '../art/ice.webp';
+import noir from '../art/noir.webp';
+import sketch from '../art/sketch.webp';
+import sunflower from '../art/sunflower.webp';
+import witch from '../art/witch.webp';
+import { education, faze, gofr, internships, me, projects, skills, wins, type Job } from '../data';
+import { CleanGps, Cookies, LoadTest, Migrate, PayOnce, Scan } from '../demos';
+import { go } from '../router';
+import { usePulls } from '../usePulls';
+import { ProjectCards, PullList } from '../details';
+import { face } from './hero';
+import type { Room } from './rooms';
+
+export interface Floor { id: string; number: string; name: string; title: string; room: Room; wood: [string, string]; body: () => ReactNode }
+
+export const Out = ({ href, children }: { href: string; children: ReactNode }) => <a className="key" href={href} target="_blank" rel="noreferrer">{children}</a>;
+const Points = ({ list }: { list: string[] }) => <ul className="list">{list.map((p) => <li key={p}>{p}</li>)}</ul>;
+const Monitor = ({ title, text, children }: { title: string; text: string; children: ReactNode }) => (
+  <article className="monitor"><h3>{title}</h3><p>{text}</p>{children}</article>
+);
+const Role = ({ job }: { job: Job }) => <p className="role"><strong>{job.role}</strong><span>{job.place}</span><span>{job.dates}</span></p>;
+
+function About() {
+  const merged = usePulls().pulls.filter((p) => p.merged);
+  const rows: [string, ReactNode][] = [['Age', me.age], ['Lives in', me.place], ['Speaks', me.speaks], ['Off duty', me.offline]];
+  return (
+    <div className="about">
+      <article className="badge">
+        <header><span>Resident</span><span>No. 009</span></header>
+        <img src={face()} alt="Pixel portrait of Arihant" width="96" height="96" />
+        <h3>{me.name}</h3><p>{me.role} at Faze</p>
+        <dl>{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </article>
+      <div className="stack">
+        <article className="diploma"><p>{education.dates}</p><h3>{education.degree}</h3><p>{education.school}</p></article>
+        <ul className="medals"><li><i /><span>{merged.length} pull requests merged into {new Set(merged.map((p) => p.repo)).size} open-source projects</span></li>{wins.map((w) => <li key={w}><i /><span>{w}</span></li>)}</ul>
+      </div>
+    </div>
+  );
+}
+
+const Faze = () => (
+  <>
+    <Role job={faze} />
+    <p className="lead">I own the Go and PostgreSQL backend of a cab and hotel-transport platform on AWS: booking, pricing, fleet and billing, with 150+ database migrations.</p>
+    <div className="wall three">
+      <Monitor title="Never charge twice" text="An app, a webhook and a recovery job can all report one Razorpay payment. Row locks let only the first through."><PayOnce /></Monitor>
+      <Monitor title="Bill the real distance" text="Bad GPS made trips look 10.5% longer. I fixed it, and three replayed road tests came within 1%."><CleanGps /></Monitor>
+      <Monitor title="Hold up under load" text="My Go tool drove 1,000 simulated trips at once through the real tracking code, on my laptop: 11,000 GPS points a second."><LoadTest /></Monitor>
+    </div>
+    <Points list={[faze.points[5], faze.points[2], faze.points[6], faze.points[7]]} />
+  </>
+);
+
+const Side = ({ job, title, text, children }: { job: Job; title: string; text: string; children: ReactNode }) => (
+  <div className="side"><div><Role job={job} /><Points list={job.points} /></div><Monitor title={title} text={text}>{children}</Monitor></div>
+);
+
+function OpenSource() {
+  const { pulls, live } = usePulls();
+  const merged = pulls.filter((p) => p.merged).length;
+  return (
+    <>
+      <p className="lead">{merged} merged fixes and features in projects like Meshery, GoFr, Vitess and Pinterest’s Querybook.</p>
+      <p className="live" data-live={live}><i />{live ? 'Live from GitHub. New pull requests appear here by themselves.' : 'Saved list. The latest one loads when GitHub answers.'}</p>
+      <PullList pulls={pulls.slice(0, 6)} />
+      <a className="key" href="/open-source" onClick={go}>See all {pulls.length}</a>
+    </>
+  );
+}
+
+// The first one stands in the middle, bigger than the other two.
+const best = ['caffeinosine', 'lexisort', 'courseflow'].map((id) => projects.find((p) => p.id === id)!);
+const Projects = () => (
+  <>
+    <ProjectCards list={best} best />
+    <a className="key go" href="/projects" onClick={go}>See all {projects.length} projects</a>
+  </>
+);
+
+const Skills = () => (
+  <dl className="racks">{Object.entries(skills).map(([k, v]) => <div key={k}><dt>{k}</dt>{v.map((s) => <dd key={s}>{s}</dd>)}</div>)}</dl>
+);
+
+const Studio = () => (
+  <>
+    <p className="lead">I draw when I’m not coding. The full gallery is laid out like a manga.</p>
+    <div className="frames">{[{ src: noir, name: 'Spider-Man Noir', w: 503, h: 420 }, { src: celestial, name: 'Celestial', w: 420, h: 420 }, { src: sketch, name: 'Sketch', w: 329, h: 420 }, { src: ice, name: 'Ice', w: 420, h: 420 }, { src: witch, name: 'Witch', w: 297, h: 420 }, { src: sunflower, name: 'Sunflower', w: 420, h: 420 }].map(({ src, name, w, h }) => <img key={name} style={{ flexGrow: w / h }} src={src} width={w} height={h} alt={`${name}, a drawing by Arihant`} loading="lazy" decoding="async" />)}</div>
+    <Out href="https://sumistration.vercel.app">Visit the gallery</Out>
+  </>
+);
+
+const Contact = () => (
+  <>
+    <p className="lead">Hiring, or have something to build? Email is the fastest way to reach me.</p>
+    <a className="mail" href={`mailto:${me.email}`}>{me.email}</a>
+    <div className="row"><Out href={me.linkedin}>LinkedIn</Out><Out href={me.github}>GitHub</Out><Out href={me.leetcode}>LeetCode</Out><a className="key" href="/resume" onClick={go}>Résumé</a></div>
+  </>
+);
+
+const Basement = () => (
+  <>
+    <p className="lead">You found the basement. The same story is here as a side-scroller: run, jump, collect skills and ride a cab.</p>
+    <a className="key go" href="/game" onClick={go}>Play the game</a>
+  </>
+);
+
+export const floors: Floor[] = [
+  { id: 'about', number: '9', name: 'About', title: 'My place', room: 'flat', wood: ['#5b2a4a', '#8a4a6d'], body: About },
+  { id: 'faze', number: '8', name: 'Faze', title: 'Faze', room: 'control', wood: ['#122a6b', '#3f5fc0'], body: Faze },
+  { id: 'gofr', number: '7', name: 'GoFr', title: 'GoFr', room: 'workshop', wood: ['#0a4a52', '#19d3b8'], body: () => <Side job={gofr} title="Safe to run twice" text="Press it, then press it again."><Migrate /></Side> },
+  { id: 'burgan', number: '6', name: 'Burgan Bank', title: 'Burgan Bank', room: 'vault', wood: ['#5a4413', '#c9a23a'], body: () => <Side job={internships[0]} title="Who agreed to what?" text="A small copy of the consent system."><Cookies /></Side> },
+  { id: 'ubg', number: '5', name: 'United Business Group', title: 'United Business Group', room: 'papers', wood: ['#5b2616', '#c96a45'], body: () => <Side job={internships[1]} title="Paper in, records out" text="What OCR does, on a made-up invoice."><Scan /></Side> },
+  { id: 'open-source', number: '4', name: 'Open source', title: 'Open source', room: 'belt', wood: ['#2d1c80', '#6a53e0'], body: OpenSource },
+  { id: 'projects', number: '3', name: 'Projects', title: 'Projects', room: 'arcade', wood: ['#5b1a6b', '#ff3fa4'], body: Projects },
+  { id: 'skills', number: '2', name: 'Skills', title: 'Skills', room: 'servers', wood: ['#1d3a55', '#a8e1f5'], body: Skills },
+  { id: 'art', number: '1', name: 'Art', title: 'Studio', room: 'studio', wood: ['#a8744a', '#d9a574'], body: Studio },
+  { id: 'contact', number: 'G', name: 'Contact', title: 'Say hello', room: 'lobby', wood: ['#8a5a2a', '#ffc21a'], body: Contact },
+  { id: 'arcade', number: 'B', name: 'Game', title: 'Basement', room: 'basement', wood: ['#1c1560', '#ff3fa4'], body: Basement },
+];
