@@ -8,7 +8,7 @@ import retro2 from '../assets/retro-2.png';
 import retro3 from '../assets/retro-3.png';
 import retro4 from '../assets/retro-4.png';
 import { sound } from './sound';
-import { bmw, change, HERO, heroIdle, heroJump, heroRun, outfits } from './me';
+import { bmw, change, heroIdle, heroJump, heroRun, outfits } from './me';
 import { canvas, coins, flag, gate, palm, type Sprite } from './sprites';
 
 export type Theme = 'forest' | 'dusk' | 'network' | 'city' | 'street' | 'roof';
@@ -90,11 +90,13 @@ export class World {
     this.el.width = w;
     this.el.height = h;
     this.ctx.imageSmoothingEnabled = false;
-    const big = (a: CanvasImageSource & { width: number; height: number }) => {
-      const [c, x] = canvas(a.width * s, a.height * s);
+    const big = (a: CanvasImageSource & { width: number; height: number }, k = s) => {
+      const [c, x] = canvas(a.width * k, a.height * k);
       x.drawImage(a, 0, 0, c.width, c.height);
       return c;
     };
+    // I'm drawn finer than the rest, so I'm scaled up less.
+    const me = (a: Sprite) => big(a, Math.max(1, Math.round(s * 0.6)));
     const floorY = h - GROUND * s;
     this.built.clear();
     for (const [name, look] of Object.entries(looks) as [Theme, Look][]) {
@@ -111,8 +113,8 @@ export class World {
       this.built.set(name, { sky, layers, floor: big(this.makeFloor(name, look)) });
     }
     this.art = {
-      me: outfits.map((_, i) => ({ run: heroRun(i).map(big), idle: heroIdle(i).map(big), jump: big(heroJump(i)) })),
-      car: [bmw(0, true), bmw(1, true)].map(big), empty: [bmw(0), bmw(1)].map(big), coin: coins().map(big), palm: big(palm()),
+      me: outfits.map((_, i) => ({ run: heroRun(i).map(me), idle: heroIdle(i).map(me), jump: me(heroJump(i)) })),
+      car: [bmw(0, true), bmw(1, true)].map((a) => big(a)), empty: [bmw(0), bmw(1)].map((a) => big(a)), coin: coins().map((a) => big(a)), palm: big(palm()),
       gates: [['#2b2350', '#4a2d57', '#f98d48', '#ffc069'], ['#0a3a4c', '#0c5560', '#19d3b8', '#a8e1f5'], ['#15133f', '#2a1c6b', '#ff3fa4', '#ffc21a'], ['#2a0c18', '#4a1622', '#ff7a3c', '#ffc21a'], ['#0b1538', '#1b2c63', '#a8e1f5', '#ffffff']].map(([a, b, c, d]) => big(gate(a, b, c, d))),
       flags: Array.from({ length: 6 }, (_, i) => big(flag((i / 6) * Math.PI * 2))),
     };
@@ -369,7 +371,7 @@ export class World {
     if (p < 0.92) {
       // Hop up, then drop into the seat behind the car's side.
       const hop = Math.max(0, Math.min(1, (p - 0.5) / 0.42));
-      const art = this.pose(this.wear), x = Math.round(this.heroX - (HERO.w / 2) * s);
+      const art = this.pose(this.wear), x = Math.round(this.heroX - art.width / 2);
       const y = Math.round(floorY - art.height + s - lift - (Math.sin(hop * Math.PI) * 15 - hop * 5) * s);
       ctx.globalAlpha = Math.min(1, (0.92 - p) / 0.1);
       this.flip(x, art.width, () => {
