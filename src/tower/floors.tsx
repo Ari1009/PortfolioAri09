@@ -87,7 +87,7 @@ function OpenSource() {
 }
 
 // The first one stands in the middle, bigger than the other two.
-const best = ['caffeinosine', 'frontdesk', 'lexisort'].map((id) => projects.find((p) => p.id === id)!);
+const best = ['caffeinosine', 'rowlaw', 'frontdesk'].map((id) => projects.find((p) => p.id === id)!);
 const Projects = () => (
   <>
     <ProjectCards list={best} best />
