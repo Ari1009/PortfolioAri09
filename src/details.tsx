@@ -69,6 +69,7 @@ export function ProjectPage({ id }: { id: string }) {
       <p className="role">{p.kind}</p>
       <div className="row">{p.links.map(([label, href], k) => <a key={href} className={k ? 'key' : 'key go'} href={href} target="_blank" rel="noreferrer">{label}</a>)}</div>
       <Gallery project={p} />
+      {p.video && <section className="film"><h2>Watch it work</h2><video src={p.video[0]} poster={shots[`./shots/${p.id}.webp`]} controls preload="none" playsInline width="1600" height="900" /><p>{p.video[1]}</p></section>}
       <div className="columns">
         <section><h2>What it is</h2><p>{p.about}</p></section>
         <section><h2>The hard part</h2><p>{p.hard}</p></section>

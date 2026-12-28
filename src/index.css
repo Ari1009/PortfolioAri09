@@ -223,6 +223,7 @@ p { max-width: 62ch; }
 .detail section { margin-top: 44px; }
 .detail section > p { margin-top: 8px; font-size: 19px; }
 .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.film { max-width: 900px; } .film video { display: block; width: 100%; height: auto; border: 6px solid #2a3778; background: #000; } .film p { margin-top: 12px; color: var(--soft); }
 .gallery { max-width: 900px; margin-top: 36px; }
 .bigscreen { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; background: #0b0f24; border: 10px solid #39447c; box-shadow: 0 0 0 5px var(--ink), 0 0 0 8px #7d8cc4; }
 .bigscreen::-webkit-scrollbar { display: none; }
