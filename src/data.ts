@@ -6,7 +6,6 @@ export const resume = '/Arihant-Pal-Resume.pdf';
 export const me = {
   name: 'Arihant Pal',
   role: 'Software Engineer',
-  age: 20,
   place: 'Mumbai, India',
   intro: 'I build backends in Go and PostgreSQL: payments, live vehicle tracking and invoicing.',
   speaks: 'English, Hindi and some Japanese',

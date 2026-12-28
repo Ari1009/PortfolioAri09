@@ -24,7 +24,7 @@ const Role = ({ job }: { job: Job }) => <p className="role"><strong>{job.role}</
 
 function About() {
   const merged = usePulls().pulls.filter((p) => p.merged);
-  const rows: [string, ReactNode][] = [['Age', me.age], ['Lives in', me.place], ['Speaks', me.speaks], ['Off duty', me.offline]];
+  const rows: [string, ReactNode][] = [['Lives in', me.place], ['Speaks', me.speaks], ['Off duty', me.offline]];
   return (
     <div className="about">
       <article className="badge">
