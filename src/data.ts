@@ -79,7 +79,7 @@ export const internships: Job[] = [
 
 export const allPulls = 'https://github.com/search?q=is%3Apr+is%3Amerged+author%3AAri1009&type=pullrequests';
 
-export interface Project { id: string; name: string; kind: string; line: string; /** One caption per picture: id.webp, id-2.webp and so on. */ shots: string[]; about: string; hard: string; built: string[]; tech: string[]; links: [string, string][] }
+export interface Project { id: string; name: string; kind: string; line: string; /** One caption per picture: id.webp, id-2.webp and so on. */ shots: string[]; /** A recording in public/, with a line that says what it shows. */ video?: [file: string, about: string]; about: string; hard: string; built: string[]; tech: string[]; links: [string, string][] }
 
 export const projects: Project[] = [
   {
@@ -100,11 +100,12 @@ export const projects: Project[] = [
   },
   {
     id: 'frontdesk', name: 'Frontdesk', kind: 'AI voice receptionist', line: 'Answers a salon’s phone, and asks a person when unsure.',
-    shots: ['Questions waiting for a person'],
+    shots: ['A caller waits while a person types the answer', 'Answers the AI has learned'],
+    video: ['/frontdesk-call.mp4', 'A real recording of the app. The AI hears, decides and speaks live. The caller’s voice is computer-generated.'],
     about: 'Answers calls for a salon that is too busy to pick up. It handles prices and opening hours by voice.',
-    hard: 'An AI that guesses is worse than no answer. When it isn’t sure, it asks a person on a dashboard, then remembers the reply for the next caller.',
-    built: ['A Python voice agent on LiveKit.', 'A FastAPI and PostgreSQL backend that tracks questions and answers.', 'A Next.js dashboard for the person who helps.'],
-    tech: ['Python', 'FastAPI', 'PostgreSQL', 'LiveKit', 'Next.js'], links: [['Code', 'https://github.com/Ari1009/Frontdesk']],
+    hard: 'An AI that guesses is worse than no answer. When it isn’t sure, it asks a person on a dashboard, waits on the line with the caller, and remembers the reply for the next one.',
+    built: ['Hearing, thinking and speaking all run on one laptop with free models.', 'The AI only sorts the question. Prices and answers are spoken exactly as a person wrote them.', 'Tested on 68 caller questions, including 24 it was never tuned on: 64 handled correctly.', 'A Next.js desk shows live calls and who is waiting for an answer.'],
+    tech: ['Python', 'LiveKit', 'Whisper', 'Ollama', 'FastAPI', 'PostgreSQL', 'Next.js'], links: [['Code', 'https://github.com/Ari1009/Frontdesk']],
   },
   {
     id: 'courseflow', name: 'CourseFlow', kind: 'AI course maker', line: 'Builds a course on anything and adapts to your answers.',
