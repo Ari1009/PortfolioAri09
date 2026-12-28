@@ -22,6 +22,10 @@
     {
       "source": "/findme",
       "destination": "/#contact"
+    },
+    {
+      "source": "/resume",
+      "destination": "/Arihant-Pal-Resume.pdf"
     }
   ],
   "rewrites": [
@@ -29,5 +33,6 @@
       "source": "/((?!assets/).*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "installCommand": "npm ci"
 }
