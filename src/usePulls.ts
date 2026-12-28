@@ -4,7 +4,7 @@ import saved from './pulls.json';
 export interface Pull { repo: string; id: number; what: string; link: string; merged: boolean; date: string }
 interface Raw { repo: string; id: number; title: string; merged: boolean; date: string }
 
-const HOUR = 3_600_000;
+const MINUTE = 60_000, DAY = 86_400_000;
 const url = 'https://api.github.com/search/issues?q=author:Ari1009+type:pr+-user:Ari1009&sort=created&per_page=100';
 // Practice repositories from my first months on GitHub.
 const practice = ['zero-to-mastery', 'GDSC-SGGSCC', 'ossamamehmood', 'WeBeginners-Community', 'fineanmol', 'EddieHubCommunity', 'Decoders-explore', 'sulakshanachetry', 'tsparticles'];
@@ -29,7 +29,7 @@ const tidy = (list: Raw[]): Pull[] => list
     what: wording[`${p.repo}#${p.id}`] ?? p.title.replace(/^(\[[^\]]+\]|\w+(\([^)]*\))?:)\s*/, '').trim(),
   }))
   // An old pull request nobody has reviewed in half a year isn't news.
-  .filter((p) => p.merged || Date.now() - Date.parse(p.date) < 180 * 24 * HOUR)
+  .filter((p) => p.merged || Date.now() - Date.parse(p.date) < 180 * DAY)
   .sort((a, b) => b.date.localeCompare(a.date));
 
 let asked: Promise<Pull[] | null> | null = null;
@@ -37,7 +37,7 @@ let asked: Promise<Pull[] | null> | null = null;
 async function ask(): Promise<Pull[] | null> {
   try {
     const kept = JSON.parse(localStorage.getItem('pulls') ?? 'null');
-    if (kept && Date.now() - kept.at < HOUR) return tidy(kept.list);
+    if (kept && Date.now() - kept.at < 15 * MINUTE) return tidy(kept.list);
   } catch { /* no storage: ask GitHub */ }
   try {
     // GitHub sends 100 at a time, and never more than 1,000.
