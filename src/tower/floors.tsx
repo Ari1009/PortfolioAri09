@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import celestial from '../art/celestial.webp';
+import flora from '../art/flora.webp';
 import ice from '../art/ice.webp';
 import noir from '../art/noir.webp';
 import sketch from '../art/sketch.webp';
-import sunflower from '../art/sunflower.webp';
 import witch from '../art/witch.webp';
-import { education, faze, gofr, internships, me, projects, skills, wins, type Job } from '../data';
+import { education, faze, flows, gofr, internships, me, projects, resume, skills, wins, type Job } from '../data';
 import { CleanGps, Cookies, LoadTest, Migrate, PayOnce, Scan } from '../demos';
 import { go } from '../router';
 import { usePulls } from '../usePulls';
@@ -81,13 +81,24 @@ const Projects = () => (
 );
 
 const Skills = () => (
-  <dl className="racks">{Object.entries(skills).map(([k, v]) => <div key={k}><dt>{k}</dt>{v.map((s) => <dd key={s}>{s}</dd>)}</div>)}</dl>
+  <>
+    <dl className="racks">{Object.entries(skills).map(([k, v]) => <div key={k}><dt>{k}</dt>{v.map((s) => <dd key={s}>{s}</dd>)}</div>)}</dl>
+    <article className="monitor flows">
+      <h3>How my AI projects work</h3>
+      {flows.map((f) => (
+        <div key={f.id}>
+          <a href={`/projects/${f.id}`} onClick={go}>{f.name}</a>
+          <ol>{f.steps.map((step, i) => <li key={step} style={{ animationDelay: `${i * 0.9}s` }}>{step}</li>)}</ol>
+        </div>
+      ))}
+    </article>
+  </>
 );
 
 const Studio = () => (
   <>
     <p className="lead">I draw when I’m not coding. The full gallery is laid out like a manga.</p>
-    <div className="frames">{[{ src: noir, name: 'Spider-Man Noir', w: 503, h: 420 }, { src: celestial, name: 'Celestial', w: 420, h: 420 }, { src: sketch, name: 'Sketch', w: 329, h: 420 }, { src: ice, name: 'Ice', w: 420, h: 420 }, { src: witch, name: 'Witch', w: 297, h: 420 }, { src: sunflower, name: 'Sunflower', w: 420, h: 420 }].map(({ src, name, w, h }) => <img key={name} style={{ flexGrow: w / h }} src={src} width={w} height={h} alt={`${name}, a drawing by Arihant`} loading="lazy" decoding="async" />)}</div>
+    <div className="frames">{[{ src: flora, name: 'Flora', w: 315, h: 420 }, { src: celestial, name: 'Celestial', w: 420, h: 420 }, { src: sketch, name: 'Sketch', w: 329, h: 420 }, { src: ice, name: 'Ice', w: 420, h: 420 }, { src: witch, name: 'Witch', w: 297, h: 420 }, { src: noir, name: 'Spider-Man Noir', w: 503, h: 420 }].map(({ src, name, w, h }) => <img key={name} style={{ flexGrow: w / h }} src={src} width={w} height={h} alt={`${name}, a drawing by Arihant`} loading="lazy" decoding="async" />)}</div>
     <Out href="https://sumistration.vercel.app">Visit the gallery</Out>
   </>
 );
@@ -96,7 +107,7 @@ const Contact = () => (
   <>
     <p className="lead">Hiring, or have something to build? Email is the fastest way to reach me.</p>
     <a className="mail" href={`mailto:${me.email}`}>{me.email}</a>
-    <div className="row"><Out href={me.linkedin}>LinkedIn</Out><Out href={me.github}>GitHub</Out><Out href={me.leetcode}>LeetCode</Out><a className="key" href="/resume" onClick={go}>Résumé</a></div>
+    <div className="row"><Out href={me.linkedin}>LinkedIn</Out><Out href={me.github}>GitHub</Out><Out href={me.leetcode}>LeetCode</Out><Out href={resume}>Résumé</Out></div>
   </>
 );
 

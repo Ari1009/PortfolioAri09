@@ -1,5 +1,8 @@
 // Everything the site says about me. The game and the résumé both read from here.
 
+/** My one-page resume, in public/. */
+export const resume = '/Arihant-Pal-Resume.pdf';
+
 export const me = {
   name: 'Arihant Pal',
   role: 'Software Engineer',
@@ -20,7 +23,15 @@ export const skills: Record<string, string[]> = {
   Data: ['PostgreSQL', 'PostGIS', 'Redis', 'MongoDB', 'SQLite', 'Elasticsearch', 'Qdrant'],
   Cloud: ['AWS', 'Docker', 'Linux', 'Nginx', 'GitHub Actions'],
   Frontend: ['React', 'Next.js', 'Tailwind CSS'],
+  AI: ['LLM pipelines', 'Semantic search', 'Embeddings', 'Voice agents', 'Groq', 'OpenRouter', 'LiveKit'],
 };
+
+/** How the AI in my projects works, step by step. */
+export const flows: { id: string; name: string; steps: string[] }[] = [
+  { id: 'lexisort', name: 'LexiSort', steps: ['New email', 'AI sums it up', 'Embedding', 'Saved in Qdrant', 'Search by meaning'] },
+  { id: 'courseflow', name: 'CourseFlow', steps: ['Your topic', 'AI plans a course', 'Quiz', 'AI reads your answers', 'Next lesson changes'] },
+  { id: 'frontdesk', name: 'Frontdesk', steps: ['Caller speaks', 'Speech to text', 'AI answers', 'Unsure? Ask a person', 'Remembers the answer'] },
+];
 
 export interface Job { org: string; role: string; place: string; dates: string; points: string[] }
 
