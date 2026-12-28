@@ -8,7 +8,8 @@ import retro2 from '../assets/retro-2.png';
 import retro3 from '../assets/retro-3.png';
 import retro4 from '../assets/retro-4.png';
 import { sound } from './sound';
-import { cab, canvas, coins, flag, gate, HERO, heroIdle, heroJump, heroRun, palm, type Sprite } from './sprites';
+import { bmw, change, HERO, heroIdle, heroJump, heroRun, outfits } from './me';
+import { canvas, coins, flag, gate, palm, type Sprite } from './sprites';
 
 export type Theme = 'forest' | 'dusk' | 'network' | 'city' | 'street' | 'roof';
 export interface Zone { theme: Theme; start: number; end: number }
@@ -49,7 +50,7 @@ export class World {
   private ctx: CanvasRenderingContext2D;
   private images = new Map<string, HTMLImageElement>();
   private built = new Map<Theme, Built>();
-  private art!: { run: Sprite[]; idle: Sprite[]; jump: Sprite; cab: Sprite[]; coin: Sprite[]; palm: Sprite; gates: Sprite[]; flags: Sprite[] };
+  private art!: { me: { run: Sprite[]; idle: Sprite[]; jump: Sprite }[]; car: Sprite[]; empty: Sprite[]; coin: Sprite[]; palm: Sprite; gates: Sprite[]; flags: Sprite[] };
   private w = 0;
   private h = 0;
   private s = 3;
@@ -65,6 +66,11 @@ export class World {
   private pops: { text: string; x: number; y: number; age: number }[] = [];
   private trips: { x: number; y: number; v: number; c: string }[] = [];
   private tripAge = 0;
+  private wear = -1;
+  private wore = 0;
+  private swap = 1; // 1 means the change of clothes is over
+  private seat = -1; // 0 on foot, 1 in the car
+  private side = -1; // the car arrives from behind and leaves ahead
 
   constructor(private el: HTMLCanvasElement, private still: boolean) {
     this.ctx = el.getContext('2d', { alpha: false })!;
@@ -105,7 +111,8 @@ export class World {
       this.built.set(name, { sky, layers, floor: big(this.makeFloor(name, look)) });
     }
     this.art = {
-      run: heroRun().map(big), idle: heroIdle().map(big), jump: big(heroJump()), cab: [cab(0), cab(1)].map(big), coin: coins().map(big), palm: big(palm()),
+      me: outfits.map((_, i) => ({ run: heroRun(i).map(big), idle: heroIdle(i).map(big), jump: big(heroJump(i)) })),
+      car: [bmw(0, true), bmw(1, true)].map(big), empty: [bmw(0), bmw(1)].map(big), coin: coins().map(big), palm: big(palm()),
       gates: [['#2b2350', '#4a2d57', '#f98d48', '#ffc069'], ['#0a3a4c', '#0c5560', '#19d3b8', '#a8e1f5'], ['#15133f', '#2a1c6b', '#ff3fa4', '#ffc21a'], ['#2a0c18', '#4a1622', '#ff7a3c', '#ffc21a'], ['#0b1538', '#1b2c63', '#a8e1f5', '#ffffff']].map(([a, b, c, d]) => big(gate(a, b, c, d))),
       flags: Array.from({ length: 6 }, (_, i) => big(flag((i / 6) * Math.PI * 2))),
     };
@@ -250,7 +257,7 @@ export class World {
     }
     this.drawCoins(floorY);
     this.drawTrips(dt, floorY);
-    this.drawHero(floorY);
+    this.drawHero(dt, floorY);
     this.drawPops(dt, floorY);
   }
 
@@ -325,23 +332,70 @@ export class World {
     if (!busy) this.trips = [];
   }
 
-  private drawHero(floorY: number) {
-    const { ctx, s } = this;
-    const moving = Math.abs(this.speed) > 14;
-    const ride = this.riding();
-    const art = ride ? this.art.cab[moving ? Math.floor(this.stride / 5) % 2 : 0]
-      : this.up > 0 ? this.art.jump
-      : moving ? this.art.run[Math.floor(this.stride / 4.2) % 8]
-      : this.art.idle[this.still ? 0 : Math.floor(this.time * 1.8) % 2];
-    const y = Math.round(floorY - art.height - this.up * s + (ride ? 5 : 1) * s);
-    const x = Math.round(this.heroX - (ride ? 31 : HERO.w / 2) * s);
+  /** The sprite for this moment, in one outfit. */
+  private pose(outfit: number) {
+    const a = this.art.me[outfit];
+    if (this.up > 0) return a.jump;
+    if (Math.abs(this.speed) > 14) return a.run[Math.floor(this.stride / 4.2) % 8];
+    return a.idle[this.still ? 0 : Math.floor(this.time * 1.8) % 2];
+  }
+
+  private flip(x: number, width: number, draw: () => void) {
+    const { ctx } = this;
     ctx.save();
-    if (this.facing < 0) {
-      ctx.translate(x + art.width, y);
-      ctx.scale(-1, 1);
-      ctx.drawImage(art, 0, 0);
-    } else ctx.drawImage(art, x, y);
+    ctx.translate(this.facing < 0 ? x + width : x, 0);
+    if (this.facing < 0) ctx.scale(-1, 1);
+    draw();
     ctx.restore();
+  }
+
+  private drawHero(dt: number, floorY: number) {
+    const { ctx, s, w } = this;
+    const here = this.cam + this.heroX;
+    // Every level has its own outfit.
+    const wear = Math.max(0, this.zones.findIndex((z) => here >= z.start && here < z.end)) % outfits.length;
+    if (this.wear < 0) this.wear = this.wore = wear;
+    if (wear !== this.wear) { this.wore = this.wear; this.wear = wear; this.swap = 0; }
+    this.swap = this.still ? 1 : Math.min(1, this.swap + dt / 0.6);
+
+    const goal = this.riding() ? 1 : 0;
+    if (this.seat < 0 || this.still) this.seat = goal;
+    if (this.seat === 0 && goal) { this.side = -1; sound(90, 210, 0.35); }
+    if (this.seat === 1 && !goal) { this.side = 1; sound(210, 90, 0.35); }
+    this.seat += Math.max(-dt / 1.1, Math.min(dt / 1.1, goal - this.seat));
+    const p = this.seat, ease = (v: number) => v * v * (3 - 2 * v), part = (a: number, b: number) => ease(Math.max(0, Math.min(1, (p - a) / (b - a))));
+
+    const lift = Math.round(this.up * s);
+    if (p < 0.92) {
+      // Hop up, then drop into the seat behind the car's side.
+      const hop = Math.max(0, Math.min(1, (p - 0.5) / 0.42));
+      const art = this.pose(this.wear), x = Math.round(this.heroX - (HERO.w / 2) * s);
+      const y = Math.round(floorY - art.height + s - lift - (Math.sin(hop * Math.PI) * 15 - hop * 5) * s);
+      ctx.globalAlpha = Math.min(1, (0.92 - p) / 0.1);
+      this.flip(x, art.width, () => {
+        const pose = hop > 0 && hop < 1 ? this.art.me[this.wear].jump : art;
+        if (this.swap < 1) change(ctx, this.pose(this.wore), pose, this.swap, 0, y);
+        else ctx.drawImage(pose, 0, y);
+      });
+      ctx.globalAlpha = 1;
+    }
+    if (p > 0) {
+      const away = 1 - part(0, 0.55), drive = away > 0.01 || Math.abs(this.speed) > 14;
+      const turn = drive ? Math.floor((away > 0.01 ? this.time * 60 : this.stride) / 5) % 2 : 0;
+      const art = (p > 0.86 ? this.art.car : this.art.empty)[turn];
+      const dip = p > 0.8 && p < 1 ? Math.round(Math.sin(((p - 0.8) / 0.2) * Math.PI) * 2) : 0; // the springs give a little
+      const shake = drive && !this.still ? Math.floor(this.time * 11) % 2 : 0;
+      const x = Math.round(this.heroX - (this.facing > 0 ? 39 : 33) * s + this.side * this.facing * away * (w * 0.75 + 80 * s));
+      const y = Math.round(floorY - art.height + (2 + dip - shake) * s - (p > 0.9 ? lift : 0));
+      this.flip(x, art.width, () => {
+        // headlights
+        ctx.fillStyle = '#d9f6ff';
+        for (let i = 0; i < 6; i++) { ctx.globalAlpha = 0.17 - i * 0.026; ctx.fillRect(art.width + i * 9 * s, y + (13 - i) * s, 9 * s, (4 + i * 2) * s); }
+        if (drive) { ctx.fillStyle = '#ff3b4e'; for (let i = 0; i < 5; i++) { ctx.globalAlpha = 0.5 - i * 0.09; ctx.fillRect(-(i + 1) * 5 * s, y + 12 * s, 5 * s, s); } }
+        ctx.globalAlpha = 1;
+        ctx.drawImage(art, 0, y);
+      });
+    }
   }
 
   private drawPops(dt: number, floorY: number) {
