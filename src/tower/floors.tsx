@@ -23,7 +23,6 @@ const Monitor = ({ title, text, children }: { title: string; text: string; child
 const Role = ({ job }: { job: Job }) => <p className="role"><strong>{job.role}</strong><span>{job.place}</span><span>{job.dates}</span></p>;
 
 function About() {
-  const merged = usePulls().pulls.filter((p) => p.merged);
   const rows: [string, ReactNode][] = [['Lives in', me.place], ['Speaks', me.speaks], ['Off duty', me.offline]];
   return (
     <div className="about">
@@ -35,7 +34,7 @@ function About() {
       </article>
       <div className="stack">
         <article className="diploma"><p>{education.dates}</p><h3>{education.degree}</h3><p>{education.school}</p></article>
-        <ul className="medals"><li><i /><span>{merged.length} pull requests merged into {new Set(merged.map((p) => p.repo)).size} open-source projects</span></li>{wins.map((w) => <li key={w}><i /><span>{w}</span></li>)}</ul>
+        <ul className="medals"><li><i /><span>Contributor to major open-source projects like Meshery, GoFr and Vitess</span></li>{wins.map((w) => <li key={w}><i /><span>{w}</span></li>)}</ul>
       </div>
     </div>
   );
@@ -75,10 +74,9 @@ const Side = ({ job, title, text, children }: { job: Job; title: string; text: s
 
 function OpenSource() {
   const { pulls, live } = usePulls();
-  const merged = pulls.filter((p) => p.merged).length;
   return (
     <>
-      <p className="lead">I fix and improve software that other teams build on: {merged} changes merged so far, in projects like Meshery, GoFr, Vitess and Pinterest’s Querybook.</p>
+      <p className="lead">I fix and improve software that other teams build on, in projects like Meshery, GoFr, Vitess and Pinterest’s Querybook.</p>
       <p className="live" data-live={live}><i />{live ? 'Live from GitHub. New pull requests appear here by themselves.' : 'Saved list. The latest one loads when GitHub answers.'}</p>
       <PullList pulls={pulls.slice(0, 6)} />
       <a className="key" href="/open-source" onClick={go}>See all {pulls.length}</a>
