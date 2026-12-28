@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { sound } from './sound';
 
-const senders = ['App', 'Webhook', 'Recovery job'];
+const senders = ['App', 'Razorpay', 'Recovery'];
 
 /** Three systems report the same payment. Only the first one may capture it. */
 export function PayOnce() {
@@ -27,7 +27,7 @@ export function PayOnce() {
           const place = order.indexOf(i);
           return (
             <li key={name} data-state={place < 0 ? 'idle' : place === 0 ? 'won' : 'late'}>
-              <span>{name}</span><i /><b>{place < 0 ? 'ready' : place === 0 ? 'captured' : 'already paid'}</b>
+              <span>{name}</span><i /><b>{place < 0 ? 'ready' : place === 0 ? 'charged' : 'already paid'}</b>
             </li>
           );
         })}
@@ -76,8 +76,8 @@ export function LoadTest({ launch }: { launch: () => void }) {
     <div className="g-demo">
       <dl className="score">
         <div><dt>Trips at once</dt><dd>{(trips || 1000).toLocaleString('en')}</dd></div>
-        <div><dt>GPS points a second</dt><dd>{(trips ? trips * 11 : 11000).toLocaleString('en')}</dd></div>
-        <div><dt>p95 write</dt><dd>75 ms</dd></div>
+        <div><dt>Locations a second</dt><dd>{(trips ? trips * 11 : 11000).toLocaleString('en')}</dd></div>
+        <div><dt>95% saved within</dt><dd>75 ms</dd></div>
         <div><dt>Failed</dt><dd>0</dd></div>
       </dl>
       <button className="g-key" onClick={go}>Launch 1,000 trips</button>

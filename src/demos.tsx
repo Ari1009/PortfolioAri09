@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const senders = ['App', 'Webhook', 'Recovery job'];
+const senders = ['App', 'Razorpay', 'Recovery'];
 
 /** Three systems report the same payment. Only the first one may capture it. */
 export function PayOnce() {
@@ -20,7 +20,7 @@ export function PayOnce() {
           const place = order.indexOf(i);
           return (
             <li key={name} data-state={place < 0 ? 'idle' : place === 0 ? 'won' : 'late'}>
-              <span>{name}</span><i /><b>{place < 0 ? 'ready' : place === 0 ? 'captured' : 'already paid'}</b>
+              <span>{name}</span><i /><b>{place < 0 ? 'ready' : place === 0 ? 'charged' : 'already paid'}</b>
             </li>
           );
         })}
@@ -80,7 +80,7 @@ export function LoadTest() {
   return (
     <div className="demo">
       <canvas ref={canvas} className="map" width="200" height="76" aria-hidden="true" />
-      <div className="row"><button className="key" onClick={go}>Send 1,000 trips</button><strong className="good">0 failed, 75 ms p95</strong></div>
+      <div className="row"><button className="key" onClick={go}>Send 1,000 trips</button><strong className="good">0 failed</strong></div>
     </div>
   );
 }
@@ -101,7 +101,7 @@ export function Migrate() {
   return (
     <div className="demo">
       <ul className="log" aria-live="polite">{steps.map((s, i) => <li key={s} data-on={i < done}><span>{s}</span><b>{i >= done ? 'waiting' : skipped ? 'done, skipped' : 'recorded'}</b></li>)}</ul>
-      <div className="row"><button className="key" onClick={run}>{done === steps.length ? 'Run them again' : 'Run migrations'}</button>{done > 0 && <button className="key dark" onClick={() => { timers.current.forEach(clearTimeout); setDone(0); setSkipped(false); }}>Reset</button>}</div>
+      <div className="row"><button className="key" onClick={run}>{done === steps.length ? 'Run them again' : 'Run the steps'}</button>{done > 0 && <button className="key dark" onClick={() => { timers.current.forEach(clearTimeout); setDone(0); setSkipped(false); }}>Reset</button>}</div>
     </div>
   );
 }

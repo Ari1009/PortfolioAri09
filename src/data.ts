@@ -7,7 +7,8 @@ export const me = {
   name: 'Arihant Pal',
   role: 'Software Engineer',
   place: 'Mumbai, India',
-  intro: 'I build backends in Go and PostgreSQL: payments, live vehicle tracking and invoicing.',
+  hook: 'I build systems that track every ride and charge every customer just once.',
+  intro: 'At Faze, I own the backend of a cab and hotel-transport platform, from the first booking to the final bill, in Go and PostgreSQL.',
   speaks: 'English, Hindi and some Japanese',
   offline: 'Drawing, anime, games and the gym',
   email: 'arihant0pal@gmail.com',
@@ -27,51 +28,51 @@ export const skills: Record<string, string[]> = {
 
 /** How the AI in my projects works, step by step. */
 export const flows: { id: string; name: string; steps: string[] }[] = [
-  { id: 'lexisort', name: 'LexiSort', steps: ['New email', 'AI sums it up', 'Embedding', 'Saved in Qdrant', 'Search by meaning'] },
+  { id: 'lexisort', name: 'LexiSort', steps: ['New email', 'AI sums it up', 'Meaning becomes numbers', 'Saved in Qdrant', 'Search by meaning'] },
   { id: 'courseflow', name: 'CourseFlow', steps: ['Your topic', 'AI plans a course', 'Quiz', 'AI reads your answers', 'Next lesson changes'] },
   { id: 'frontdesk', name: 'Frontdesk', steps: ['Caller speaks', 'Speech to text', 'AI answers', 'Unsure? Ask a person', 'Remembers the answer'] },
 ];
 
-export interface Job { org: string; role: string; place: string; dates: string; points: string[] }
+export interface Job { org: string; /** What the place is, for people who don't know it. */ what: string; /** The one result to remember. */ best: string; role: string; place: string; dates: string; points: string[] }
 
 export const faze: Job = {
-  org: 'Faze', role: 'Software Engineer', place: 'Mumbai', dates: 'Dec 2025 to now',
+  org: 'Faze', what: 'I build the system behind a cab and hotel-transport platform.', best: 'Cut the error in measured trip distance from 10.5% to under 1%, and made sure each customer is charged only once.', role: 'Software Engineer', place: 'Mumbai', dates: 'Dec 2025 to now',
   points: [
-    'Own the Go and PostgreSQL backend of a cab and hotel-transport platform on AWS: booking, pricing, fleet and billing, with 150+ database migrations.',
-    'Made Razorpay payments capture only once when the app, a webhook and a recovery job all report the same payment.',
-    'Built live vehicle tracking on Redis Streams that switches to the driver’s phone when the car’s GPS goes stale.',
-    'Cut GPS distance error from 10.5% to under 1% on three replayed road-test trips.',
-    'Load-tested trip tracking with a Go tool I built: 1,000 simulated trips at once, about 11,000 GPS points a second, 75 ms p95 writes and no failures.',
-    'Built GST e-invoicing with credit notes and gap-free invoice numbers, tested with 50 parallel requests.',
-    'Found why half the GPS readings went missing in a road test: a second service had joined the same Redis consumer group.',
-    'Built the staff dashboard in Next.js and TypeScript, with live trip updates over Server-Sent Events.',
+    'Own the backend that runs booking, pricing, cars and billing for a cab and hotel-transport platform. Go, PostgreSQL and AWS.',
+    'Made sure a customer is charged only once, even when the app, Razorpay and a recovery job all report the same payment.',
+    'Built live car tracking that switches to the driver’s phone when the car’s own GPS goes quiet. It runs on Redis Streams.',
+    'Cut the error in measured trip distance from 10.5% to under 1%, checked on three recorded road tests.',
+    'Built a Go tool that simulates 1,000 trips at once, about 11,000 GPS points a second. Nothing failed, and 95% of saves took 75 ms or less.',
+    'Built GST invoicing with credit notes. Invoice numbers never skip or repeat, tested with 50 requests at the same moment.',
+    'Found why half the GPS readings vanished in a road test: a second service was quietly taking them from the same Redis queue.',
+    'Built the staff dashboard, where trips update live without refreshing the page. Next.js and TypeScript.',
   ],
 };
 
 export const gofr: Job = {
-  org: 'GoFr', role: 'Open Source Contributor', place: 'Remote', dates: 'Jun to Jul 2025',
+  org: 'GoFr', what: 'A free, open-source toolkit for building services in Go.', best: 'Added support for Elasticsearch, a search database, to its database update tool. Merged with 1,526 new lines.', role: 'Open Source Contributor', place: 'Remote', dates: 'Jun to Jul 2025',
   points: [
-    'Taught GoFr, an open-source Go framework, to run Elasticsearch migrations. Merged with 1,526 new lines across 13 files.',
-    'Each finished migration is recorded in an index under its own number, so running it twice can’t apply it twice.',
-    'Tested it with mocks and with Elasticsearch in Docker, then wrote the documentation and examples.',
+    'Added Elasticsearch, a search database, to GoFr’s migration tool, which updates a database step by step. Merged with 1,526 new lines across 13 files.',
+    'Every finished step is numbered and recorded, so running the tool twice can’t apply a change twice.',
+    'Tested it against a real Elasticsearch, then wrote the guide and the examples.',
   ],
 };
 
 export const internships: Job[] = [
   {
-    org: 'Burgan Bank', role: 'SDE Intern', place: 'Kuwait', dates: 'May to Jul 2024',
+    org: 'Burgan Bank', what: 'A bank in Kuwait.', best: 'Built the system that records each visitor’s cookie choices, and collected data from 15+ websites automatically.', role: 'SDE Intern', place: 'Kuwait', dates: 'May to Jul 2024',
     points: [
-      'Built a GDPR cookie consent system. Every choice is saved in a secure cookie, and every change lands in an audit log.',
-      'Sent Python out to read 15+ websites with Selenium and BeautifulSoup, so nobody had to copy data by hand.',
-      'Built dashboards on REST APIs that show trends in real time.',
+      'Built the cookie consent system for GDPR, the European privacy law. It remembers each visitor’s choice and logs every change.',
+      'Wrote Python that collects data from 15+ websites, so nobody had to copy it by hand. Selenium and BeautifulSoup.',
+      'Built dashboards that show trends in real time, fed by REST APIs.',
     ],
   },
   {
-    org: 'United Business Group', role: 'Data Analyst Intern', place: 'Kuwait', dates: 'Dec 2023 to Jan 2024',
+    org: 'United Business Group', what: 'I turned paper and spreadsheets into data people could use.', best: 'Turned scanned paper into searchable text, and automated the recurring financial reports.', role: 'Data Analyst Intern', place: 'Kuwait', dates: 'Dec 2023 to Jan 2024',
     points: [
-      'Turned scanned paper into searchable records with Tesseract OCR and loaded them into the document system.',
-      'Automated the recurring financial reports with Pandas and OpenPyXL.',
-      'Set up Spark clusters on AWS EC2 for batch jobs.',
+      'Turned scanned paper into text you can search, using Tesseract OCR, and loaded it into the document system.',
+      'Automated the recurring financial reports with Python, using Pandas and OpenPyXL.',
+      'Set up Spark on several AWS servers to process data in batches.',
     ],
   },
 ];
@@ -82,7 +83,7 @@ export interface Project { id: string; name: string; kind: string; line: string;
 
 export const projects: Project[] = [
   {
-    id: 'caffeinosine', name: 'Caffeinosine', kind: 'Client shop, built alone', line: 'A full online shop for a coffee brand, with an owner app.',
+    id: 'caffeinosine', name: 'Caffeinosine', kind: 'Client shop, built alone', line: 'A real coffee brand’s online shop: checkout, stock, order tracking and an owner app.',
     shots: ['Home page', 'The three coffees', 'A product page', 'A page about how instant coffee is made'],
     about: 'A coffee brand in India wanted to sell online without monthly platform fees. I built the whole shop: storefront, checkout, order tracking and an owner app that runs from a phone.',
     hard: 'Two people can try to buy the last jar at the same moment. Stock changes in one step, so only one order goes through, and a repeated payment message can’t create a second order.',
@@ -90,21 +91,21 @@ export const projects: Project[] = [
     tech: ['Next.js', 'TypeScript', 'SQLite', 'Razorpay', 'AWS', 'GitHub Actions'], links: [['Visit the shop', 'https://caffeinosinecoffee.in']],
   },
   {
-    id: 'lexisort', name: 'LexiSort', kind: 'AI email inbox', line: 'Sorts your email and finds messages by meaning.',
-    shots: ['What LexiSort does', 'A summary and key points for each email', 'The summary sits above the email', 'Dates from emails land in a calendar'],
-    about: 'An inbox that sums up each email, sorts it by topic and priority, and lets you search by meaning. Search “travel plans” and it finds the flight booking.',
-    hard: 'Normal search needs the same words. LexiSort turns every email into numbers that capture its meaning, stores them in Qdrant, and finds the closest ones to your question.',
-    built: ['Signs in to Gmail with OAuth2.', 'Stored emails are encrypted with AES-256-GCM.', 'Drafts replies and turns emails into calendar events.'],
-    tech: ['Next.js', 'TypeScript', 'Qdrant', 'Prisma', 'Redis', 'Docker'], links: [['Watch the demo', 'https://www.youtube.com/watch?v=JgoY0KaWlcQ'], ['Code', 'https://github.com/Ari1009/LexiSort']],
-  },
-  {
-    id: 'frontdesk', name: 'Frontdesk', kind: 'AI voice receptionist', line: 'Answers a salon’s phone, and asks a person when unsure.',
+    id: 'frontdesk', name: 'Frontdesk', kind: 'AI voice receptionist', line: 'Answers a salon’s phone by voice. Handled 64 of 68 test questions correctly.',
     shots: ['A caller waits while a person types the answer', 'Answers the AI has learned'],
     video: ['/frontdesk-call.mp4', 'A real recording of the app. The AI hears, decides and speaks live. The caller’s voice is computer-generated.'],
     about: 'Answers calls for a salon that is too busy to pick up. It handles prices and opening hours by voice.',
     hard: 'An AI that guesses is worse than no answer. When it isn’t sure, it asks a person on a dashboard, waits on the line with the caller, and remembers the reply for the next one.',
     built: ['Hearing, thinking and speaking all run on one laptop with free models.', 'The AI only sorts the question. Prices and answers are spoken exactly as a person wrote them.', 'Tested on 68 caller questions, including 24 it was never tuned on: 64 handled correctly.', 'A Next.js desk shows live calls and who is waiting for an answer.'],
     tech: ['Python', 'LiveKit', 'Whisper', 'Ollama', 'FastAPI', 'PostgreSQL', 'Next.js'], links: [['Code', 'https://github.com/Ari1009/Frontdesk']],
+  },
+  {
+    id: 'lexisort', name: 'LexiSort', kind: 'AI email inbox', line: 'Sums up your Gmail, drafts replies and finds emails by meaning.',
+    shots: ['What LexiSort does', 'A summary and key points for each email', 'The summary sits above the email', 'Dates from emails land in a calendar'],
+    about: 'An inbox that sums up each email, sorts it by topic and priority, and lets you search by meaning. Search “travel plans” and it finds the flight booking.',
+    hard: 'Normal search needs the same words. LexiSort turns every email into numbers that capture its meaning, stores them in Qdrant, and finds the closest ones to your question.',
+    built: ['Signs in to Gmail with OAuth2.', 'Stored emails are encrypted with AES-256-GCM.', 'Drafts replies and turns emails into calendar events.'],
+    tech: ['Next.js', 'TypeScript', 'Qdrant', 'Prisma', 'Redis', 'Docker'], links: [['Watch the demo', 'https://www.youtube.com/watch?v=JgoY0KaWlcQ'], ['Code', 'https://github.com/Ari1009/LexiSort']],
   },
   {
     id: 'courseflow', name: 'CourseFlow', kind: 'AI course maker', line: 'Builds a course on anything and adapts to your answers.',

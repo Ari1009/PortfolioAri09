@@ -53,7 +53,7 @@ export const buildLevels = (act: Actions, pulls: Pull[]): Level[] => [
           <div className="hello">
             <h1>{me.name}</h1>
             <p className="g-big">{me.role}, {me.place}</p>
-            <p>{me.intro}</p>
+            <p>{me.hook}</p>
             <div className="g-row"><button className="g-key g-go" onClick={act.start}>Start</button><button className="g-key plain" onClick={act.resume}>Leave the game</button></div>
             <p className="hint">{touch ? 'Swipe, or tap Next, to run.' : 'Scroll or hold the arrow keys to run. Space jumps.'}</p>
           </div>
@@ -77,13 +77,13 @@ export const buildLevels = (act: Actions, pulls: Pull[]): Level[] => [
   {
     theme: 'city', name: 'Faze',
     stops: [
-      intro(4, 'Faze', <>Software Engineer, {faze.dates}. I own the Go and PostgreSQL backend of a cab and hotel-transport platform. Hop in.</>),
-      { key: 'pay', kind: 'sign', body: <><h3>Never charge twice</h3><p>The app, a webhook and a recovery job can all report one payment. Row locks let only the first through.</p><PayOnce /></> },
-      { key: 'gps', kind: 'sign', body: <><h3>Bill the real distance</h3><p>Slow polling and dropped readings made trips look longer. I replayed three road tests and fixed both.</p><CleanGps /></> },
-      { key: 'load', kind: 'sign', body: <><h3>A thousand cabs</h3><p>I wrote a Go tool that drives simulated trips through the real tracking code, on my laptop.</p><LoadTest launch={act.launch} /></> },
+      intro(4, 'Faze', <>Software Engineer, {faze.dates}. I own the backend of a cab and hotel-transport platform. Hop in.</>),
+      { key: 'pay', kind: 'sign', body: <><h3>Never charge twice</h3><p>The app, Razorpay and a recovery job can all report the same payment. The database lets only the first one charge.</p><PayOnce /></> },
+      { key: 'gps', kind: 'sign', body: <><h3>Measure the real distance</h3><p>GPS jumps around, which made trips look 10.5% longer. After my fix, three road tests came within 1%.</p><CleanGps /></> },
+      { key: 'load', kind: 'sign', body: <><h3>Handle a rush</h3><p>I simulated 1,000 trips at once on my laptop, through the real tracking code.</p><LoadTest launch={act.launch} /></> },
       {
         key: 'more', kind: 'sign',
-        body: <><h3>Also shipped</h3><ul className="g-list"><li>GST e-invoicing with gap-free numbers, tested with 50 parallel requests.</li><li>Tracking that switches to the driver’s phone when the car’s GPS goes stale.</li><li>Found a second Redis consumer eating half the GPS readings.</li><li>150+ database migrations and the Next.js staff dashboard.</li></ul></>,
+        body: <><h3>Also shipped</h3><ul className="g-list">{[faze.points[5], faze.points[2], faze.points[6], faze.points[7]].map((p) => <li key={p}>{p}</li>)}</ul></>,
       },
     ],
   },
