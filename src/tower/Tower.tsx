@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
-import { me } from '../data';
-import { go } from '../router';
+import { me, resume } from '../data';
 import { floors } from './floors';
 import { passenger } from './hero';
 import Scene from './Scene';
@@ -107,7 +106,7 @@ export default function Tower() {
       <header className="bar">
         <a className="brand" href="/" onClick={press(0)}>{me.name}</a>
         <nav aria-label="Main floors">{quick.map((id) => { const i = stops.findIndex((s) => s.id === id); return <a key={id} href={`/#${id}`} onClick={press(i)} aria-current={at === i || (id === 'faze' && jobs.includes(stops[at].id)) ? 'location' : undefined}>{id === 'faze' ? 'Work' : stops[i].name}</a>; })}</nav>
-        <a className="cv" href="/resume" onClick={go}>Résumé</a>
+        <a className="cv" href={resume} target="_blank" rel="noreferrer">Résumé</a>
       </header>
       <main className="tower">
         <section id="roof" className="roof">

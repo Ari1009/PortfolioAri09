@@ -6,7 +6,6 @@ import { createRoot } from 'react-dom/client';
 import { projects } from './data';
 import { Lost, OpenSourcePage, ProjectPage, ProjectsPage } from './details';
 import './index.css';
-import Resume from './Resume';
 import { usePath } from './router';
 import Tower from './tower/Tower';
 
@@ -17,7 +16,6 @@ function Page({ path }: { path: string }) {
   if (path === '/') return <Tower />;
   if (path === '/open-source') return <OpenSourcePage />;
   if (path === '/projects') return <ProjectsPage />;
-  if (path === '/resume') return <Resume />;
   if (path === '/game') return <Suspense fallback={<p className="loading">Loading the game</p>}><Game leave={() => { history.pushState(null, '', '/#arcade'); dispatchEvent(new Event('pagechange')); }} /></Suspense>;
   if (id && projects.some((p) => p.id === id)) return <ProjectPage key={id} id={id} />;
   return <Lost />;

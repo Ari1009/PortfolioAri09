@@ -23,7 +23,7 @@ Live at https://ari1009.vercel.app
 | G | Contact |
 | B | The same story as a side-scrolling game |
 
-`/resume` is a plain version that prints well.
+My resume is `public/Arihant-Pal-Resume.pdf`. Replace that file to update it.
 
 ## Run it
 
