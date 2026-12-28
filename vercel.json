@@ -1,0 +1,33 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/worldmap",
+      "destination": "/"
+    },
+    {
+      "source": "/aboutme",
+      "destination": "/#about"
+    },
+    {
+      "source": "/experience",
+      "destination": "/#faze"
+    },
+    {
+      "source": "/achievements/:rest*",
+      "destination": "/#about"
+    },
+    {
+      "source": "/findme",
+      "destination": "/#contact"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!assets/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
