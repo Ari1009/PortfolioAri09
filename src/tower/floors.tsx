@@ -5,7 +5,7 @@ import ice from '../art/ice.webp';
 import noir from '../art/noir.webp';
 import sketch from '../art/sketch.webp';
 import witch from '../art/witch.webp';
-import { education, faze, flows, gofr, internships, me, projects, resume, skills, wins, type Job } from '../data';
+import { education, faze, flows, gofr, internships, me, projects, skills, wins, type Job } from '../data';
 import { CleanGps, Cookies, LoadTest, Migrate, PayOnce, Scan } from '../demos';
 import { go } from '../router';
 import { usePulls } from '../usePulls';
@@ -107,13 +107,13 @@ const Contact = () => (
   <>
     <p className="lead">Hiring, or have something to build? Email is the fastest way to reach me.</p>
     <a className="mail" href={`mailto:${me.email}`}>{me.email}</a>
-    <div className="row"><Out href={me.linkedin}>LinkedIn</Out><Out href={me.github}>GitHub</Out><Out href={me.leetcode}>LeetCode</Out><Out href={resume}>Résumé</Out></div>
+    <div className="row"><Out href={me.linkedin}>LinkedIn</Out><Out href={me.github}>GitHub</Out><Out href={me.leetcode}>LeetCode</Out><a className="key" href="/resume" onClick={go}>Résumé</a></div>
   </>
 );
 
 const Basement = () => (
   <>
-    <p className="lead">You found the basement. The same story is here as a side-scroller: run, jump, collect skills and ride a cab.</p>
+    <p className="lead">You found the basement. The same story is here as a side-scroller: run, jump, collect skills and drive a BMW.</p>
     <a className="key go" href="/game" onClick={go}>Play the game</a>
   </>
 );

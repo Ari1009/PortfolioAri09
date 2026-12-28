@@ -1,4 +1,4 @@
-import { cab } from '../play/sprites';
+import { bmw } from '../play/me';
 
 export type Room = 'flat' | 'control' | 'workshop' | 'vault' | 'papers' | 'belt' | 'arcade' | 'servers' | 'studio' | 'lobby' | 'basement';
 export const ROOM_H = 84;
@@ -44,10 +44,10 @@ const scenes: Record<Room, (s: Scene) => void> = {
       box('#050a24', x + 2, 8, 22, 70); box('#122a6b', x + 3, 9, 20, 1);
       for (let r = 0; r < 9; r++) { box('#0c1a4d', x + 4, 13 + r * 7, 18, 5); box(rand(i * 11 + r + Math.floor(t * 3)) > 0.4 ? '#19d3b8' : '#0c4a55', x + 6, 15 + r * 7, 2, 1); box(rand(i * 17 + r + Math.floor(t * 2)) > 0.6 ? '#ffc21a' : '#4a3a10', x + 10, 15 + r * 7, 2, 1); box('#1d3a86', x + 14, 15 + r * 7, 6, 1); }
     });
-    const c = Math.min(w - 74, w * 0.6);
-    box('#050a24', c - 8, 48, 82, 30); box('#ffc21a', c - 8, 76, 82, 2); // charging bay
-    ctx.drawImage(taxi ??= cab(0), Math.round(c), FLOOR - 25);
-    box(Math.floor(t * 2) % 2 ? '#19d3b8' : '#0c5560', c + 66, 52, 4, 4);
+    const c = Math.min(w - 84, w * 0.6);
+    box('#050a24', c - 8, 48, 92, 30); box('#ffc21a', c - 8, 76, 92, 2); // charging bay
+    ctx.drawImage(car ??= bmw(0), Math.round(c), FLOOR - 25);
+    box(Math.floor(t * 2) % 2 ? '#19d3b8' : '#0c5560', c + 76, 52, 4, 4);
     box('#05060f', w * 0.08, 58, 84, 4); screen(s, w * 0.08 + 6, 34, 34, 22, 9); screen(s, w * 0.08 + 44, 34, 34, 22, 21, '#ff5a4d'); box('#1d3a86', w * 0.08 + 6, 62, 4, 16); box('#1d3a86', w * 0.08 + 74, 62, 4, 16);
   },
   workshop(s) {
@@ -122,7 +122,7 @@ const scenes: Record<Room, (s: Scene) => void> = {
     const { box, w, t, ctx } = s;
     const d = w * 0.68; // glass doors with the street outside
     box('#1c1206', d - 4, 10, 88, 68); box('#141a55', d, 14, 80, 64); every(80, 9, (x, i) => { const h = 16 + rand(i + 3) * 26; box('#0a0d30', d + x, 62 - h, 8, h); if (i % 2) box('#ff3fa4', d + x + 2, 50 - h / 2, 2, 2); }); box('#23244a', d, 62, 80, 16); box('#ffc21a', d + 6, 70, 12, 1); box('#ffc21a', d + 34, 70, 12, 1); box('#ffc21a', d + 60, 70, 12, 1);
-    ctx.save(); ctx.beginPath(); ctx.rect(d, 14, 80, 64); ctx.clip(); ctx.drawImage(taxi ??= cab(0), Math.round(d - 70 + ((t * 24) % 220)), 46); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(d, 14, 80, 64); ctx.clip(); ctx.drawImage(car ??= bmw(0), Math.round(d - 76 + ((t * 24) % 220)), 48); ctx.restore();
     box('#1c1206', d + 39, 14, 2, 64); box('#ffc21a', d + 35, 44, 2, 8); box('#ffc21a', d + 43, 44, 2, 8);
     const r = w * 0.2; // reception robot
     box('#a8e1f5', r + 24, 28, 20, 14); box('#05060f', r + 27, 32, 14, 6); box('#19d3b8', r + (Math.floor(t * 0.7) % 2 ? 29 : 31), 34, 3, 2); box('#19d3b8', r + (Math.floor(t * 0.7) % 2 ? 36 : 38), 34, 3, 2); box('#3f8fc0', r + 33, 23, 2, 5); box('#ff5a4d', r + 32, 21, 4, 3); box('#3f8fc0', r + 26, 42, 16, 12);
@@ -135,7 +135,7 @@ const scenes: Record<Room, (s: Scene) => void> = {
     every(w, 44, (x, i) => { box('#05060f', x + 4, 12, 34, 66); box(['#ff3fa4', '#19d3b8', '#ffc21a'][i % 3], x + 5, 13, 32, 9); box('#fff', x + 10, 16, 22, 2); box('#0d1a3f', x + 8, 26, 26, 20); const y = Math.floor((t * 5 + i * 3) % 14); box('#19d3b8', x + 11 + ((i * 7 + Math.floor(t * 4)) % 18), 28 + y, 3, 3); box('#ffc21a', x + 12 + Math.abs(Math.sin(t + i)) * 14, 42, 7, 2); box(['#8a1f5b', '#0c5560', '#8a5a06'][i % 3], x + 5, 48, 32, 8); box('#ff5a4d', x + 12, 50, 3, 3); box('#a8e1f5', x + 24, 50, 3, 3); box('#141a55', x + 7, 58, 28, 18); });
   },
 };
-let taxi: HTMLCanvasElement | undefined;
+let car: HTMLCanvasElement | undefined;
 
 export function drawRoom(ctx: CanvasRenderingContext2D, room: Room, w: number, t: number, wood: [string, string]) {
   ctx.clearRect(0, 0, w, ROOM_H);

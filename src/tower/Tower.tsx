@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
-import { me, resume } from '../data';
+import { me } from '../data';
+import { go } from '../router';
 import { floors } from './floors';
-import { passenger } from './hero';
+import Rider from './Rider';
 import Scene from './Scene';
 import { Sky } from './sky';
 
@@ -18,6 +19,7 @@ export default function Tower() {
   const list = useRef<HTMLDialogElement>(null);
   const ride = useRef(0);
   const [at, setAt] = useState(0);
+  const [wear, setWear] = useState(0); // changes when the lift has stopped, so you see it as the doors open
 
   const top = (i: number) => (i ? document.getElementById(stops[i].id)!.getBoundingClientRect().top + scrollY - 56 : 0);
 
@@ -66,6 +68,7 @@ export default function Tower() {
       clearTimeout(halt);
       halt = window.setTimeout(() => { 
         if (lift.current) lift.current.dataset.moving = 'no';
+        setWear(shown);
         // Keep the address on the floor you are looking at, so a reload or a shared link lands there.
         if (location.pathname === '/') history.replaceState(null, '', shown ? `/#${stops[shown].id}` : '/');
       }, 160);
@@ -106,7 +109,7 @@ export default function Tower() {
       <header className="bar">
         <a className="brand" href="/" onClick={press(0)}>{me.name}</a>
         <nav aria-label="Main floors">{quick.map((id) => { const i = stops.findIndex((s) => s.id === id); return <a key={id} href={`/#${id}`} onClick={press(i)} aria-current={at === i || (id === 'faze' && jobs.includes(stops[at].id)) ? 'location' : undefined}>{id === 'faze' ? 'Work' : stops[i].name}</a>; })}</nav>
-        <a className="cv" href={resume} target="_blank" rel="noreferrer">Résumé</a>
+        <a className="cv" href="/resume" onClick={go}>Résumé</a>
       </header>
       <main className="tower">
         <section id="roof" className="roof">
@@ -122,7 +125,7 @@ export default function Tower() {
         <div className="shaft">
           <div className="lift" ref={lift} data-moving="no">
             <output>{stops[at].number}</output>
-            <div className="car"><i className="rider" style={{ backgroundImage: `url(${passenger()})` }} /><i className="door" /><i className="door" /></div>
+            <div className="car"><Rider floor={wear} /><i className="door" /><i className="door" /></div>
           </div>
         </div>
         <div className="floors">
@@ -139,7 +142,7 @@ export default function Tower() {
       </main>
       <nav className="panel" data-roof={!at} aria-label="Lift controls">
         <button onClick={() => take(Math.max(0, at - 1))} disabled={!at} aria-label="Up one floor">▲</button>
-        <button className="which" onClick={() => list.current?.showModal()} aria-haspopup="dialog"><i className="rider" style={{ backgroundImage: `url(${passenger()})` }} /><b>{stops[at].number}</b><span>{stops[at].name}</span></button>
+        <button className="which" onClick={() => list.current?.showModal()} aria-haspopup="dialog"><Rider floor={at} /><b>{stops[at].number}</b><span>{stops[at].name}</span></button>
         <button onClick={() => take(Math.min(stops.length - 1, at + 1))} disabled={at === stops.length - 1} aria-label="Down one floor">▼</button>
       </nav>
       <dialog ref={list} className="directory" aria-label="All floors" onClick={(e) => e.target === e.currentTarget && list.current?.close()}>
