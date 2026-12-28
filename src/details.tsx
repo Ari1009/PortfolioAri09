@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { allPulls, me, projects, type Project } from './data';
+import Menu from './Menu';
 import { go } from './router';
 import { usePulls, type Pull } from './usePulls';
 
@@ -36,7 +37,7 @@ function Shell({ title, back, children }: { title: string; back: string; childre
   useLayoutEffect(() => { document.title = `${title}, ${me.name}`; window.scrollTo(0, 0); }, [title]);
   return (
     <>
-      <header className="bar"><a className="brand" href="/" onClick={go}>{me.name}</a><a className="cv" href={`/#${back}`} onClick={go}>Back to the tower</a></header>
+      <Menu at={back} more={<a href="/" onClick={go}>Home</a>} />
       <main className="detail">{children}</main>
     </>
   );
@@ -94,5 +95,5 @@ export function OpenSourcePage() {
 }
 
 export const Lost = () => (
-  <Shell title="Wrong floor" back="roof"><h1>Wrong floor</h1><p className="lead">There’s no page at this address.</p><div className="row"><a className="key go" href="/" onClick={go}>Back to the tower</a></div></Shell>
+  <Shell title="Wrong floor" back="roof"><h1>Wrong floor</h1><p className="lead">There’s no page at this address.</p><div className="row"><a className="key go" href="/" onClick={go}>Go to the main page</a></div></Shell>
 );

@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react';
 import { allPulls, education, faze, gofr, internships, me, projects, resume, skills, wins } from './data';
 import { usePulls } from './usePulls';
+import Menu from './Menu';
 import { go } from './router';
 
 const Link = ({ href, children }: { href: string; children: string }) => <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">{children}</a>;
@@ -9,13 +10,15 @@ export default function Resume() {
   const { pulls } = usePulls();
   useLayoutEffect(() => { document.title = `Résumé, ${me.name}`; window.scrollTo(0, 0); }, []);
   return (
+    <>
+    <Menu at="resume" more={<a href="/" onClick={go}>Home</a>} />
     <main className="resume">
       <header>
         <h1>{me.name}</h1>
         <p className="big">{me.role}, {me.place}</p>
-        <p>{me.intro}</p>
+        <p><strong>{me.hook}</strong> {me.intro}</p>
         <p className="links"><Link href={`mailto:${me.email}`}>{me.email}</Link><Link href={me.linkedin}>LinkedIn</Link><Link href={me.github}>GitHub</Link><Link href={me.leetcode}>LeetCode</Link></p>
-        <p className="row"><a className="key go" href={resume} download="Arihant-Pal-Resume.pdf">Download résumé</a><a className="key" href="/" onClick={go}>Back to the tower</a></p>
+        <p className="row"><a className="key go" href={resume} download="Arihant-Pal-Resume.pdf">Download résumé</a></p>
       </header>
       <section>
         <h2>Work</h2>
@@ -37,5 +40,6 @@ export default function Resume() {
       <section><h2>Skills</h2><dl>{Object.entries(skills).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v.join(', ')}</dd></div>)}</dl></section>
       <section><h2>Education and awards</h2><p>{education.degree}, {education.school}, {education.dates}</p><ul>{wins.map((w) => <li key={w}>{w}</li>)}</ul></section>
     </main>
+    </>
   );
 }

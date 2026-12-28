@@ -1,6 +1,6 @@
 import { bmw } from '../play/me';
 
-export type Room = 'flat' | 'control' | 'workshop' | 'vault' | 'papers' | 'belt' | 'arcade' | 'servers' | 'studio' | 'lobby' | 'basement';
+export type Room = 'flat' | 'office' | 'control' | 'workshop' | 'vault' | 'papers' | 'belt' | 'arcade' | 'servers' | 'studio' | 'lobby' | 'basement';
 export const ROOM_H = 84;
 const FLOOR = 78;
 
@@ -37,6 +37,17 @@ const scenes: Record<Room, (s: Scene) => void> = {
     const b = d + 112; // bookshelf
     if (b + 46 < w) { box('#2a1233', b, 14, 46, 64); for (let r = 0; r < 4; r++) { box('#12071b', b + 2, 17 + r * 15, 42, 12); for (let i = 0; i < 9; i++) if (rand(r * 9 + i) > 0.15) box(['#ff5a4d', '#19d3b8', '#ffc21a', '#a8e1f5', '#ff7ac0'][Math.floor(rand(r * 7 + i) * 5)], b + 3 + i * 4.5, 20 + r * 15 + rand(i + r) * 3, 3, 9); } }
     if (b + 90 < w) { box('#2c3150', b + 62, 72, 18, 2); box('#05060f', b + 58, 67, 5, 11); box('#05060f', b + 79, 67, 5, 11); } // dumbbell
+  },
+  office(s) {
+    const { box, w, t } = s;
+    every(w, 92, (x, i) => {
+      box('#07131f', x + 8, 16, 34, 26); box('#1b4f7d', x + 10, 18, 30, 22); // window blinds
+      for (let r = 0; r < 5; r++) box('#2f79b5', x + 10, 20 + r * 4, 30, 1);
+      box('#07131f', x + 6, 58, 66, 4); box('#4a84b5', x + 6, 58, 66, 1); box('#0a2238', x + 10, 62, 4, 16); box('#0a2238', x + 64, 62, 4, 16);
+      screen(s, x + 14, 36, 30, 18, i * 13 + 5, i % 2 ? '#ffc21a' : '#19d3b8'); box('#07131f', x + 27, 54, 5, 4);
+      box('#e8f1ff', x + 50, 53, 4, 5); if (Math.floor(t * 2 + i) % 3) box('#9fc4e6', x + 51 + (Math.floor(t * 2 + i) % 2), 49, 1, 3); // coffee
+      if (i % 2) plant(s, x + 76);
+    });
   },
   control(s) {
     const { box, w, t, ctx } = s;

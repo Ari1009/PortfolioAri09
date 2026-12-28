@@ -1,17 +1,17 @@
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { me } from '../data';
-import { go } from '../router';
+import Menu from '../Menu';
 import { floors } from './floors';
 import Rider from './Rider';
 import Scene from './Scene';
 import { Sky } from './sky';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-// The top bar shows the floors a recruiter wants first. The full list is in the directory.
-const quick = ['about', 'faze', 'open-source', 'projects', 'skills', 'contact'];
 const stops = [{ id: 'roof', number: 'R', name: 'Roof' }, ...floors];
-const jobs = ['faze', 'gofr', 'burgan', 'ubg']; // all four count as "Work"
-let kept = 0; // where the lift was when the visitor stepped out to another page
+const jobs = ['work', 'faze', 'gofr', 'burgan', 'ubg']; // all of these count as "Work"
+// Where the lift was when the visitor stepped out to another page.
+let kept = 0;
+let keptFloor = '';
 
 export default function Tower() {
   const sky = useRef<HTMLCanvasElement>(null);
@@ -39,13 +39,15 @@ export default function Tower() {
     };
     ride.current = requestAnimationFrame(step);
   };
-  const press = (i: number) => (e: MouseEvent) => { e.preventDefault(); take(i); };
+  const rideTo = (id: string) => take(stops.findIndex((s) => s.id === id));
 
   useLayoutEffect(() => {
     document.title = `${me.name}, ${me.role}`;
     const start = stops.findIndex((s) => `#${s.id}` === location.hash);
-    window.scrollTo(0, kept || (start > 0 ? top(start) : 0));
-    if (kept || start < 1) return () => { kept = scrollY; };
+    // The Back button returns to the exact spot. A link to another floor goes to that floor.
+    const same = kept > 0 && location.hash.slice(1) === keptFloor;
+    window.scrollTo(0, same ? kept : start > 0 ? top(start) : 0);
+    if (same || start < 1) return () => { kept = scrollY; };
     // Fonts and the GitHub list can still move the floors. Stay on the right one until the visitor scrolls.
     const settle = new ResizeObserver(() => window.scrollTo(0, top(start)));
     const free = () => settle.disconnect();
@@ -75,6 +77,7 @@ export default function Tower() {
       const mid = innerHeight * 0.5;
       let i = 0;
       floors.forEach((f, k) => { if (document.getElementById(f.id)!.getBoundingClientRect().top < mid) i = k + 1; });
+      keptFloor = i ? stops[i].id : '';
       if (i !== shown) { shown = i; setAt(i); }
     };
     const stop = () => cancelAnimationFrame(ride.current);
@@ -106,11 +109,7 @@ export default function Tower() {
   return (
     <>
       <canvas ref={sky} className="sky" aria-hidden="true" />
-      <header className="bar">
-        <a className="brand" href="/" onClick={press(0)}>{me.name}</a>
-        <nav aria-label="Main floors">{quick.map((id) => { const i = stops.findIndex((s) => s.id === id); return <a key={id} href={`/#${id}`} onClick={press(i)} aria-current={at === i || (id === 'faze' && jobs.includes(stops[at].id)) ? 'location' : undefined}>{id === 'faze' ? 'Work' : stops[i].name}</a>; })}</nav>
-        <a className="cv" href="/resume" onClick={go}>Résumé</a>
-      </header>
+      <Menu at={jobs.includes(stops[at].id) ? 'work' : stops[at].id} ride={rideTo} more={<button onClick={() => list.current?.showModal()} aria-haspopup="dialog" aria-label={`All floors. You are on ${stops[at].name}`}><b>{stops[at].number}</b><Rider floor={at} /></button>} />
       <main className="tower">
         <section id="roof" className="roof">
           <div className="neon">
@@ -118,8 +117,8 @@ export default function Tower() {
             <p>{me.role}, {me.place}</p>
           </div>
           <div className="pitch">
-            <p>{me.intro}</p>
-            <div className="row"><button className="key go" onClick={() => take(1)}>Take the lift down</button><a className="key" href="/#contact" onClick={press(stops.findIndex((s) => s.id === 'contact'))}>Contact me</a></div>
+            <div><p className="hook">{me.hook}</p><p>{me.intro}</p></div>
+            <div className="row"><button className="key go" onClick={() => rideTo('work')}>See my work</button><button className="key" onClick={() => rideTo('contact')}>Contact me</button></div>
           </div>
         </section>
         <div className="shaft">
@@ -133,7 +132,7 @@ export default function Tower() {
             <section key={f.id} id={f.id} className="floor" data-room={f.room} aria-labelledby={`${f.id}-title`}>
               <div className="inside">
                 <h2 id={`${f.id}-title`}><span aria-hidden="true">{f.number}</span>{f.title}</h2>
-                <f.body />
+                <f.body ride={rideTo} />
               </div>
               <Scene room={f.room} wood={f.wood} />
             </section>
@@ -142,7 +141,7 @@ export default function Tower() {
       </main>
       <nav className="panel" data-roof={!at} aria-label="Lift controls">
         <button onClick={() => take(Math.max(0, at - 1))} disabled={!at} aria-label="Up one floor">▲</button>
-        <button className="which" onClick={() => list.current?.showModal()} aria-haspopup="dialog"><Rider floor={at} /><b>{stops[at].number}</b><span>{stops[at].name}</span></button>
+        <button className="which" onClick={() => list.current?.showModal()} aria-haspopup="dialog"><b>{stops[at].number}</b><span>{stops[at].name}</span></button>
         <button onClick={() => take(Math.min(stops.length - 1, at + 1))} disabled={at === stops.length - 1} aria-label="Down one floor">▼</button>
       </nav>
       <dialog ref={list} className="directory" aria-label="All floors" onClick={(e) => e.target === e.currentTarget && list.current?.close()}>
