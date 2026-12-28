@@ -1,38 +1,42 @@
-# Portfolio-Website
+# arihant pal, portfolio
 
-So basically this is a pixel themed website, an art style which i truly adore and various indie game inspired me to build  a website based on these theme✌️.
+My portfolio is a tower. You start on the roof and take the lift down, and every floor is a different part of my work.
 
-The process was kinda fresh and new, had to learn a lot of new stuffs.
+Live at https://ari1009.vercel.app
 
-- Using component from Reactjs
-- Managing applcation state with Redux
-- Animations from Framer motion library
+![The roof of the tower](docs/home.png)
 
-## The States
+## Floors
 
-There are 2  reducers 
+| Floor | What is there |
+|---|---|
+| R | Roof |
+| 9 | About me |
+| 8 | Faze |
+| 7 | GoFr |
+| 6 | Burgan Bank |
+| 5 | United Business Group |
+| 4 | Open source, live from GitHub |
+| 3 | My best projects, with a page for all of them |
+| 2 | Skills |
+| 1 | My art |
+| G | Contact |
+| B | The same story as a side-scrolling game |
 
-1. dataReducer.tsx- to control app state
-1. envReducer.tsx- to control background,player etc, basically anything related to visualeffects
+`/resume` is a plain version that prints well.
 
-## The Challanges
+## Run it
 
-The difficult part would be making the page responive and phone view.
+```
+npm install
+npm run dev
+```
 
-## Animations
+## Where things are
 
-Mostly controlled by the framer-motion library except the environment animations which are coded with css keyframes.
+- `src/data.ts` has every fact on the site. Edit this to change the content.
+- `src/tower` has the lift, the floors and the drawn rooms.
+- `src/usePulls.ts` loads my pull requests from GitHub and keeps them for an hour. If GitHub doesn't answer, `src/pulls.json` is shown.
+- `src/play` is the game. It only loads when you open it.
 
-Environment is randomised on every page load. There are currently 3 types:
-
-- cyber
-- downtown
-- forest 
-
-## Screenshoot
-
-![Downtown](https://user-images.githubusercontent.com/69034460/199701886-76dfe532-6f5f-41f2-bcf0-cb9045d957c1.png)
-![cyber](https://user-images.githubusercontent.com/69034460/199702207-996ab202-c848-4b8a-b417-1859f4b7c184.png)
-![forest](https://user-images.githubusercontent.com/69034460/199702283-fe920cac-68b0-4755-85ef-8af413907a9a.png)
-
-
+Built with React, TypeScript, Vite and canvas.
