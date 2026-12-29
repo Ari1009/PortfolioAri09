@@ -157,12 +157,12 @@ export const projects: Project[] = [
     tech: ['React', 'TypeScript', 'Node.js', 'Express', 'Socket.IO'], links: [['Code', 'https://github.com/Ari1009/Gamitar']],
   },
   {
-    id: 'yorozuya', name: 'Yorozuya', kind: 'My blog', line: 'My articles on Go, Linux and TypeScript.',
-    shots: ['Light theme', 'Dark theme', 'An article with code', 'Another article'],
-    about: 'Where I write about programming: Go concurrency, SSH keys, shell scripts, and TypeScript for React.',
-    hard: 'I wanted to write in plain text files and still get a fast site. Articles are MDX files that turn into pages when the site is built.',
-    built: ['Light and dark themes.', 'Tags on every article.', 'Comments through Giscus.'],
-    tech: ['Next.js', 'TypeScript', 'MDX', 'Contentlayer'], links: [['Read the blog', 'https://yorozuya-jade.vercel.app'], ['Code', 'https://github.com/Ari1009/yorozuya']],
+    id: 'yorozuya', name: 'Yorozuya', kind: 'My blog', line: 'Articles on Go, Postgres and system design, with code you can run.',
+    shots: ['The home page', 'The newest posts, dark theme', 'Running JavaScript inside a post', 'Postgres refuses a double booking'],
+    about: 'Where I write about Go, Postgres and the bugs I meet. Many examples run right on the page, and most of those can be edited. It looks like an old Japanese print shop.',
+    hard: 'I wanted readers to run the code without a server or an account. So Go is compiled for the browser, and the SQL runs in a real Postgres there too.',
+    built: ['Go, SQL and JavaScript run inside the posts.', 'Search, topics, comments and an RSS feed.', 'A script turns old woodblock prints into two-ink covers.'],
+    tech: ['Next.js', 'TypeScript', 'Go', 'WebAssembly', 'PGlite'], links: [['Read the blog', 'https://yorozuya-jade.vercel.app'], ['Code', 'https://github.com/Ari1009/yorozuya']],
   },
 ];
 
