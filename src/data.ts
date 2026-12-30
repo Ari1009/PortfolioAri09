@@ -122,8 +122,8 @@ export const projects: Project[] = [
     shots: ['Your courses and progress', 'What to learn next', 'A chat with the AI tutor', 'Practice projects for a course'],
     about: 'Type what you want to learn and your level. It builds a course with lessons and quizzes, and tracks how far you’ve come.',
     hard: 'A fixed course can’t know what you find difficult. After each quiz, the AI reads your answers and changes what comes next.',
-    built: ['Language models write the roadmap and the quizzes.', 'Progress dashboards update live with Supabase.', 'Roadmaps are drawn as diagrams with Mermaid.'],
-    tech: ['React', 'Node.js', 'Supabase', 'PostgreSQL', 'Groq'], links: [['Open CourseFlow', 'https://courseflow-rosy.vercel.app'], ['Watch the demo', 'https://www.youtube.com/watch?v=khp38b4z5MU'], ['Code', 'https://github.com/Ari1009/CourseFlow']],
+    built: ['Each lesson is written when you open it, using your quiz results so far.', 'If one AI model is busy or shut down, it tries the next one.', 'Has its own sign in, and checks that every course belongs to the person asking.'],
+    tech: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Groq'], links: [['Open CourseFlow', 'https://courseflow-rosy.vercel.app'], ['Watch the demo', 'https://www.youtube.com/watch?v=khp38b4z5MU'], ['Code', 'https://github.com/Ari1009/CourseFlow']],
   },
   {
     id: 'sumistration', name: 'Sumistration', kind: 'My art, as a manga', line: 'A gallery of my drawings, laid out like a manga.',
