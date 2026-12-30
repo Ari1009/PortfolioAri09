@@ -18,7 +18,8 @@ export default function Menu({ at, ride, more }: { at?: string; ride?: (id: stri
     <>
       <header className="bar">
         <a className="brand" href="/" onClick={press('roof')}>{me.name}</a>
-        <nav aria-label="Main menu">{links(menu)}</nav>
+        <nav aria-label="Main menu">{links(menu)}<a href={me.blog} target="_blank" rel="noreferrer">Blog</a></nav>
+        <a className="cv blog" href={me.blog} target="_blank" rel="noreferrer">Blog</a>
         <a className="cv" href="/resume" onClick={go} aria-current={at === 'resume' ? 'page' : undefined}>Résumé</a>
       </header>
       <nav className="tabs" aria-label="Quick menu">{links(menu.filter(([id]) => onPhone.includes(id)))}{more}</nav>

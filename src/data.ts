@@ -14,6 +14,7 @@ export const me = {
   email: 'arihant0pal@gmail.com',
   github: 'https://github.com/Ari1009',
   linkedin: 'https://www.linkedin.com/in/arihant-pal-2b8714228/',
+  blog: 'https://yorozuya-jade.vercel.app',
   leetcode: 'https://leetcode.com/Ari09/',
 };
 
@@ -162,7 +163,7 @@ export const projects: Project[] = [
     about: 'Where I write about Go, Postgres and the bugs I meet. Many examples run right on the page, and most of those can be edited. It looks like an old Japanese print shop.',
     hard: 'I wanted readers to run the code without a server or an account. So Go is compiled for the browser, and the SQL runs in a real Postgres there too.',
     built: ['Go, SQL and JavaScript run inside the posts.', 'Search, topics, comments and an RSS feed.', 'A script turns old woodblock prints into two-ink covers.'],
-    tech: ['Next.js', 'TypeScript', 'Go', 'WebAssembly', 'PGlite'], links: [['Read the blog', 'https://yorozuya-jade.vercel.app'], ['Code', 'https://github.com/Ari1009/yorozuya']],
+    tech: ['Next.js', 'TypeScript', 'Go', 'WebAssembly', 'PGlite'], links: [['Read the blog', me.blog], ['Code', 'https://github.com/Ari1009/yorozuya']],
   },
 ];
 

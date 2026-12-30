@@ -17,7 +17,7 @@ export default function Resume() {
         <h1>{me.name}</h1>
         <p className="big">{me.role}, {me.place}</p>
         <p><strong>{me.hook}</strong> {me.intro}</p>
-        <p className="links"><Link href={`mailto:${me.email}`}>{me.email}</Link><Link href={me.linkedin}>LinkedIn</Link><Link href={me.github}>GitHub</Link><Link href={me.leetcode}>LeetCode</Link></p>
+        <p className="links"><Link href={`mailto:${me.email}`}>{me.email}</Link><Link href={me.linkedin}>LinkedIn</Link><Link href={me.github}>GitHub</Link><Link href={me.blog}>Blog</Link><Link href={me.leetcode}>LeetCode</Link></p>
         <p className="row"><a className="key go" href={resume} download="Arihant-Pal-Resume.pdf">Download résumé</a></p>
       </header>
       <section>
