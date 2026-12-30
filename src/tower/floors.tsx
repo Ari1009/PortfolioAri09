@@ -65,6 +65,7 @@ const Faze = () => (
       <Monitor title="Handle a rush" text="I simulated 1,000 trips at once on my laptop, sending 11,000 locations a second through the real tracking code."><LoadTest /></Monitor>
     </div>
     <Points list={[faze.points[5], faze.points[2], faze.points[6], faze.points[7]]} />
+    <a className="key go" href="/break" onClick={go}>Try to break it on a real database</a>
   </>
 );
 
@@ -120,7 +121,7 @@ const Contact = () => (
   <>
     <p className="lead">Hiring, or have something to build? Email is the fastest way to reach me.</p>
     <a className="mail" href={`mailto:${me.email}`}>{me.email}</a>
-    <div className="row"><Out href={me.linkedin}>LinkedIn</Out><Out href={me.github}>GitHub</Out><Out href={me.leetcode}>LeetCode</Out><a className="key" href="/resume" onClick={go}>Résumé</a></div>
+    <div className="row"><Out href={me.blog}>Blog</Out><Out href={me.linkedin}>LinkedIn</Out><Out href={me.github}>GitHub</Out><Out href={me.leetcode}>LeetCode</Out><a className="key" href="/resume" onClick={go}>Résumé</a></div>
   </>
 );
 

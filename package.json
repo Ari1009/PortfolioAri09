@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@fontsource/atkinson-hyperlegible": "^6.0.0",
     "@fontsource/jersey-10": "^6.0.0",
     "@fontsource/vt323": "^6.0.1",

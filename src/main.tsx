@@ -11,6 +11,7 @@ import { usePath } from './router';
 import Tower from './tower/Tower';
 
 const Game = lazy(() => import('./play/Game'));
+const Lab = lazy(() => import('./lab/Lab'));
 
 function Page({ path }: { path: string }) {
   const id = path.match(/^\/projects\/(\w+)$/)?.[1];
@@ -18,6 +19,7 @@ function Page({ path }: { path: string }) {
   if (path === '/resume') return <Resume />;
   if (path === '/open-source') return <OpenSourcePage />;
   if (path === '/projects') return <ProjectsPage />;
+  if (path === '/break') return <Suspense fallback={<p className="loading">Loading</p>}><Lab /></Suspense>;
   if (path === '/game') return <Suspense fallback={<p className="loading">Loading the game</p>}><Game leave={() => { history.pushState(null, '', '/#arcade'); dispatchEvent(new Event('pagechange')); }} /></Suspense>;
   if (id && projects.some((p) => p.id === id)) return <ProjectPage key={id} id={id} />;
   return <Lost />;

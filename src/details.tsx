@@ -33,7 +33,7 @@ export const ProjectsPage = () => (
   <Shell title="Projects" back="projects"><h1>Projects</h1><ProjectCards list={projects} /></Shell>
 );
 
-function Shell({ title, back, children }: { title: string; back: string; children: React.ReactNode }) {
+export function Shell({ title, back, children }: { title: string; back: string; children: React.ReactNode }) {
   useLayoutEffect(() => { document.title = `${title}, ${me.name}`; window.scrollTo(0, 0); }, [title]);
   return (
     <>

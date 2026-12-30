@@ -20,6 +20,7 @@ p { max-width: 62ch; }
 .bar nav a:hover { color: #fff; }
 .bar nav [aria-current] { color: var(--ink); background: #ffc21a; }
 .tabs { display: none; }
+.bar .blog { display: none; color: var(--soft); text-decoration: none; }
 .cv[aria-current] { text-decoration: none; }
 .cv { display: flex; align-items: center; min-height: 44px; font-size: 24px; color: #ffc21a; text-underline-offset: 5px; white-space: nowrap; }
 
@@ -37,7 +38,8 @@ p { max-width: 62ch; }
 .pitch { position: relative; width: 100%; margin-top: clamp(60px, 11svh, 120px); padding: 24px 28px 28px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; background: #141a3d; border-top: 9px solid #4a5aa8; box-shadow: inset 0 9px 0 #0b0f28; }
 .pitch p { font-size: 20px; max-width: 46ch; }
 .pitch .hook { font-size: 27px; font-weight: 700; line-height: 1.25; color: #fff; margin-bottom: 6px; max-width: 34ch; }
-.pitch .row { margin: 0; }
+.pitch .row { margin: 0; gap: 12px; }
+.pitch .key { padding-inline: 13px; }
 
 /* The lift */
 .shaft { position: relative; overflow: clip; background: linear-gradient(90deg, #232c5c 0 6px, transparent 6px calc(100% - 6px), #232c5c calc(100% - 6px)), repeating-linear-gradient(#0a0e22 0 46px, #141b40 46px 50px); border-inline: 6px solid var(--ink); }
@@ -295,7 +297,8 @@ p { max-width: 62ch; }
   .neon p { font-size: clamp(22px, 6.6vw, 34px); margin-top: 14px; }
   .neon::after { height: 44px; } .pitch { width: calc(100% + 24px); margin-top: 44px; padding: 26px 18px 34px; gap: 20px; }
   .pitch p { font-size: 18px; } .pitch .hook { font-size: 25px; }
-  .pitch .row { width: 100%; gap: 12px; flex-wrap: nowrap; } .pitch .key { flex: 1; padding-inline: 8px; }
+  .pitch .row { width: 100%; gap: 12px; } .pitch .key { flex: 1 1 40%; padding-inline: 8px; }
+  .bar .blog { display: flex; }
   .floor { border-top-width: 12px; }
   .inside { padding: 32px 18px 24px; }
   .floor h2 { gap: 14px; font-size: 46px; }

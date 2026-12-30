@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { me } from '../data';
 import Menu from '../Menu';
+import { go } from '../router';
 import { floors } from './floors';
 import Rider from './Rider';
 import Scene from './Scene';
@@ -118,7 +119,7 @@ export default function Tower() {
           </div>
           <div className="pitch">
             <div><p className="hook">{me.hook}</p><p>{me.intro}</p></div>
-            <div className="row"><button className="key go" onClick={() => rideTo('work')}>See my work</button><button className="key" onClick={() => rideTo('contact')}>Contact me</button></div>
+            <div className="row"><button className="key go" onClick={() => rideTo('work')}>See my work</button><a className="key" href="/break" onClick={go}>Try to break one</a><button className="key" onClick={() => rideTo('contact')}>Contact me</button></div>
           </div>
         </section>
         <div className="shaft">
