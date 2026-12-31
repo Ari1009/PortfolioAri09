@@ -37,12 +37,12 @@ export const flows: { id: string; name: string; steps: string[] }[] = [
 export interface Job { org: string; /** What the place is, for people who don't know it. */ what: string; /** The one result to remember. */ best: string; role: string; place: string; dates: string; points: string[] }
 
 export const faze: Job = {
-  org: 'Faze', what: 'I build the system behind a cab and hotel-transport platform.', best: 'Cut the error in measured trip distance from 10.5% to under 1%, and made sure each customer is charged only once.', role: 'Software Engineer', place: 'Mumbai', dates: 'Dec 2025 to now',
+  org: 'Faze', what: 'I build the system behind a cab and hotel-transport platform.', best: 'Made sure each customer is charged only once, and tested live tracking with 1,000 simulated trips at once.', role: 'Software Engineer', place: 'Mumbai', dates: 'Dec 2025 to now',
   points: [
     'Own the backend that runs booking, pricing, cars and billing for a cab and hotel-transport platform. Go, PostgreSQL and AWS.',
     'Made sure a customer is charged only once, even when the app, Razorpay and a recovery job all report the same payment.',
     'Built live car tracking that switches to the driver’s phone when the car’s own GPS goes quiet. It runs on Redis Streams.',
-    'Cut the error in measured trip distance from 10.5% to under 1%, checked on three recorded road tests.',
+    'Cut the error in measured trip distance from 10.5% to under 1% on three replayed road-test trips.',
     'Built a Go tool that simulates 1,000 trips at once, about 11,000 GPS points a second. Nothing failed, and 95% of saves took 75 ms or less.',
     'Built GST invoicing with credit notes. Invoice numbers never skip or repeat, tested with 50 requests at the same moment.',
     'Found why half the GPS readings vanished in a road test: a second service was quietly taking them from the same Redis queue.',
