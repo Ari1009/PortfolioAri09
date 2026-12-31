@@ -6,7 +6,7 @@ import noir from '../art/noir.webp';
 import sketch from '../art/sketch.webp';
 import witch from '../art/witch.webp';
 import { education, faze, flows, gofr, internships, me, projects, skills, wins, type Job } from '../data';
-import { CleanGps, Cookies, LoadTest, Migrate, PayOnce, Scan } from '../demos';
+import { TripGps, Cookies, LoadTest, Migrate, PayOnce, Scan } from '../demos';
 import { go } from '../router';
 import { usePulls } from '../usePulls';
 import { ProjectCards, PullList } from '../details';
@@ -61,7 +61,7 @@ const Faze = () => (
     <p className="lead">I own the backend of a cab and hotel-transport platform: booking, pricing, cars and billing. It’s written in Go and PostgreSQL and runs on AWS. Try three of the problems I solved:</p>
     <div className="wall three">
       <Monitor title="Never charge twice" text="The app, Razorpay and a recovery job can all report the same payment. The database lets only the first one charge."><PayOnce /></Monitor>
-      <Monitor title="Measure the real distance" text="GPS jumps around, which made trips look 10.5% longer. After my fix, three road tests came within 1%."><CleanGps /></Monitor>
+      <Monitor title="Measure the real distance" text="Missing GPS readings were filled with guessed routes, which made three trips look 10.5% longer. After my fix, replaying them came within 1%."><TripGps /></Monitor>
       <Monitor title="Handle a rush" text="I simulated 1,000 trips at once on my laptop, sending 11,000 locations a second through the real tracking code."><LoadTest /></Monitor>
     </div>
     <Points list={[faze.points[5], faze.points[2], faze.points[6], faze.points[7]]} />

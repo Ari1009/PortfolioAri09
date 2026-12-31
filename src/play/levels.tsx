@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { allPulls, education, faze, gofr, internships, me, projects, wins, type Job, type Project } from '../data';
 import type { Pull } from '../usePulls';
-import { CleanGps, LoadTest, PayOnce } from './demos';
+import { TripGps, LoadTest, PayOnce } from './demos';
 import type { Theme } from './world';
 
 const shots = import.meta.glob<string>('../shots/*.webp', { eager: true, import: 'default', query: '?url' });
@@ -79,7 +79,7 @@ export const buildLevels = (act: Actions, pulls: Pull[]): Level[] => [
     stops: [
       intro(4, 'Faze', <>Software Engineer, {faze.dates}. I own the backend of a cab and hotel-transport platform. Hop in.</>),
       { key: 'pay', kind: 'sign', body: <><h3>Never charge twice</h3><p>The app, Razorpay and a recovery job can all report the same payment. The database lets only the first one charge.</p><PayOnce /></> },
-      { key: 'gps', kind: 'sign', body: <><h3>Measure the real distance</h3><p>GPS jumps around, which made trips look 10.5% longer. After my fix, three road tests came within 1%.</p><CleanGps /></> },
+      { key: 'gps', kind: 'sign', body: <><h3>Measure the real distance</h3><p>Missing GPS readings were filled with guessed routes, which made three trips look 10.5% longer. After my fix, replaying them came within 1%.</p><TripGps /></> },
       { key: 'load', kind: 'sign', body: <><h3>Handle a rush</h3><p>I simulated 1,000 trips at once on my laptop, through the real tracking code.</p><LoadTest launch={act.launch} /></> },
       {
         key: 'more', kind: 'sign',

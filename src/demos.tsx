@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import GpsMap from './GpsMap';
 
 const senders = ['App', 'Razorpay', 'Recovery'];
 
@@ -30,20 +31,14 @@ export function PayOnce() {
   );
 }
 
-const road = 'M6 62 H52 V22 H104 V50 H150 V14 H194';
-const noisy = 'M6 62 L18 55 L27 69 L38 58 L52 66 L46 48 L60 39 L50 24 L66 14 L79 29 L92 16 L108 27 L98 41 L113 53 L126 42 L139 57 L154 47 L143 31 L156 20 L148 8 L166 20 L180 7 L194 14';
-
-export function CleanGps() {
-  const [clean, setClean] = useState(false);
+export function TripGps() {
+  const [fixed, setFixed] = useState(false);
   return (
     <div className="demo">
-      <svg className="map" viewBox="0 0 200 76" shapeRendering="crispEdges" role="img" aria-label={clean ? 'The cleaned path follows the road' : 'The raw GPS path jumps around the road'}>
-        <path d={road} stroke="#2a3470" strokeWidth="9" fill="none" />
-        <path d={clean ? road : noisy} stroke={clean ? '#19d3b8' : '#ff5a4d'} strokeWidth="2.4" strokeDasharray="5 3" fill="none" className="trace" key={String(clean)} />
-      </svg>
+      <GpsMap fixed={fixed} map="map" trace="trace" />
       <div className="row">
-        <button className="key" onClick={() => setClean(!clean)}>{clean ? 'Show raw GPS' : 'Clean the GPS'}</button>
-        <strong className={clean ? 'good' : 'bad'}>{clean ? 'Under 1% off' : '10.5% off'}</strong>
+        <button className="key" onClick={() => setFixed(!fixed)}>{fixed ? 'Show the old route' : 'Bring back the readings'}</button>
+        <strong className={fixed ? 'good' : 'bad'}>{fixed ? 'Under 1% off' : '10.5% off'}</strong>
       </div>
     </div>
   );
