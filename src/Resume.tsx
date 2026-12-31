@@ -24,11 +24,11 @@ export default function Resume() {
       </header>
       <section>
         <h2>Work</h2>
-        {[faze, ...internships].map((j) => <Entry key={j.org} job={j} />)}
+        {[faze, gofr, ...internships].map((j) => <Entry key={j.org} job={j} />)}
       </section>
       <section>
         <h2>Open source</h2>
-        {[cncf, gofr].map((j) => <Entry key={j.org} job={j} />)}
+        <Entry job={cncf} />
         <article>
           <h3>Latest pull requests</h3>
           <ul>{pulls.slice(0, 10).map((p) => <li key={p.link}><Link href={p.link}>{p.repo.split('/')[1]}</Link>: {p.what}{p.merged ? '' : ' (waiting for review)'}</li>)}</ul>

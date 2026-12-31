@@ -10,7 +10,7 @@ import { Sky } from './sky';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stops = [{ id: 'roof', number: 'R', name: 'Roof' }, ...floors];
 // Floors that belong to another name in the menu.
-const under: Record<string, string> = { faze: 'work', burgan: 'work', ubg: 'work', gofr: 'open-source' };
+const under: Record<string, string> = { faze: 'work', burgan: 'work', ubg: 'work', gofr: 'work' };
 // Where the lift was when the visitor stepped out to another page.
 let kept = 0;
 let keptFloor = '';

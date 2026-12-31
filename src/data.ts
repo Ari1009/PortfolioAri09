@@ -60,7 +60,7 @@ export const cncf: Job = {
 };
 
 export const gofr: Job = {
-  org: 'GoFr', what: 'A free, open-source toolkit for building services in Go.', best: 'Added support for Elasticsearch, a search database, to its database update tool. Merged with 1,526 new lines.', role: 'Open Source Contributor', place: 'Remote', dates: 'Jun to Jul 2025',
+  org: 'GoFr', what: 'A free, open-source toolkit for building services in Go.', best: 'Added support for Elasticsearch, a search database, to its database update tool. Merged with 1,526 new lines.', role: 'Contributor, GoFr Summer of Code', place: 'Remote', dates: 'Jun to Aug 2025',
   points: [
     'Added Elasticsearch, a search database, to GoFr’s migration tool, which updates a database step by step. Merged with 1,526 new lines across 13 files.',
     'Every finished step is numbered and recorded, so running the tool twice can’t apply a change twice.',
