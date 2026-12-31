@@ -5,7 +5,7 @@ import ice from '../art/ice.webp';
 import noir from '../art/noir.webp';
 import sketch from '../art/sketch.webp';
 import witch from '../art/witch.webp';
-import { education, faze, flows, gofr, internships, me, projects, skills, wins, type Job } from '../data';
+import { cncf, education, faze, flows, gofr, internships, me, projects, recentPulls, skills, wins, type Job } from '../data';
 import { TripGps, Cookies, LoadTest, Migrate, PayOnce, Scan } from '../demos';
 import { go } from '../router';
 import { usePulls } from '../usePulls';
@@ -40,19 +40,22 @@ function About() {
   );
 }
 
-const work: [floor: string, job: Job][] = [['faze', faze], ['gofr', gofr], ['burgan', internships[0]], ['ubg', internships[1]]];
+const work: [floor: string, job: Job][] = [['faze', faze], ['burgan', internships[0]], ['ubg', internships[1]]];
+
+const Entry = ({ job: j, children }: { job: Job; children: ReactNode }) => (
+  <li>
+    <p className="when">{j.dates}<span>{j.place}</span></p>
+    <div><h3>{j.org}</h3><p className="as">{j.role}</p><p>{j.best}</p></div>
+    {children}
+  </li>
+);
+const ToFloor = ({ floor, job, ride }: { floor: string; job: Job; ride: (id: string) => void }) => (
+  <a className="key" href={`/#${floor}`} aria-label={`More about ${job.org}`} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); ride(floor); }}>Details</a>
+);
 
 /** Every job on one screen, newest first. Each one leads to its own floor. */
 const Work = ({ ride }: { ride: (id: string) => void }) => (
-  <ol className="jobs">
-    {work.map(([floor, j]) => (
-      <li key={floor}>
-        <p className="when">{j.dates}<span>{j.place}</span></p>
-        <div><h3>{j.org}</h3><p className="as">{j.role}</p><p>{j.best}</p></div>
-        <a className="key" href={`/#${floor}`} aria-label={`More about ${j.org}`} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); ride(floor); }}>Details</a>
-      </li>
-    ))}
-  </ol>
+  <ol className="jobs">{work.map(([floor, j]) => <Entry key={floor} job={j}><ToFloor floor={floor} job={j} ride={ride} /></Entry>)}</ol>
 );
 
 const Faze = () => (
@@ -73,11 +76,15 @@ const Side = ({ job, title, text, children }: { job: Job; title: string; text: s
   <div className="side"><div><Role job={job} /><p className="lead">{job.what}</p><Points list={job.points} /></div><Monitor title={title} text={text}>{children}</Monitor></div>
 );
 
-function OpenSource() {
+function OpenSource({ ride }: { ride: (id: string) => void }) {
   const { pulls, live } = usePulls();
   return (
     <>
-      <p className="lead">I fix and improve software that other teams build on, in projects like Meshery, GoFr, Vitess and Pinterest’s Querybook.</p>
+      <p className="lead">I fix and improve software that other teams build on, in projects like Meshery, PipeCD, GoFr and Vitess.</p>
+      <ol className="jobs">
+        <Entry job={cncf}><a className="key" href={recentPulls} target="_blank" rel="noreferrer" aria-label="Meshery and PipeCD pull requests on GitHub">See the code</a></Entry>
+        <Entry job={gofr}><ToFloor floor="gofr" job={gofr} ride={ride} /></Entry>
+      </ol>
       <p className="live" data-live={live}><i />{live ? 'Live from GitHub. New pull requests appear here by themselves.' : 'Saved list. The latest one loads when GitHub answers.'}</p>
       <PullList pulls={pulls.slice(0, 6)} />
       <a className="key" href="/open-source" onClick={go}>See all {pulls.length}</a>
@@ -136,10 +143,10 @@ export const floors: Floor[] = [
   { id: 'about', number: '10', name: 'About', title: 'My place', room: 'flat', wood: ['#5b2a4a', '#8a4a6d'], body: About },
   { id: 'work', number: '9', name: 'Work', title: 'Work experience', room: 'office', wood: ['#123f66', '#4fb3ff'], body: Work },
   { id: 'faze', number: '8', name: 'Faze', title: 'Faze', room: 'control', wood: ['#122a6b', '#3f5fc0'], body: Faze },
-  { id: 'gofr', number: '7', name: 'GoFr', title: 'GoFr', room: 'workshop', wood: ['#0a4a52', '#19d3b8'], body: () => <Side job={gofr} title="Safe to run twice" text="Press it, then press it again. Nothing is applied a second time."><Migrate /></Side> },
-  { id: 'burgan', number: '6', name: 'Burgan Bank', title: 'Burgan Bank', room: 'vault', wood: ['#5a4413', '#c9a23a'], body: () => <Side job={internships[0]} title="Who agreed to what?" text="A small copy of the consent system."><Cookies /></Side> },
-  { id: 'ubg', number: '5', name: 'United Business Group', title: 'United Business Group', room: 'papers', wood: ['#5b2616', '#c96a45'], body: () => <Side job={internships[1]} title="Paper in, records out" text="What OCR does, on a made-up invoice."><Scan /></Side> },
-  { id: 'open-source', number: '4', name: 'Open source', title: 'Open source', room: 'belt', wood: ['#2d1c80', '#6a53e0'], body: OpenSource },
+  { id: 'burgan', number: '7', name: 'Burgan Bank', title: 'Burgan Bank', room: 'vault', wood: ['#5a4413', '#c9a23a'], body: () => <Side job={internships[0]} title="Who agreed to what?" text="A small copy of the consent system."><Cookies /></Side> },
+  { id: 'ubg', number: '6', name: 'United Business Group', title: 'United Business Group', room: 'papers', wood: ['#5b2616', '#c96a45'], body: () => <Side job={internships[1]} title="Paper in, records out" text="What OCR does, on a made-up invoice."><Scan /></Side> },
+  { id: 'open-source', number: '5', name: 'Open source', title: 'Open source', room: 'belt', wood: ['#2d1c80', '#6a53e0'], body: OpenSource },
+  { id: 'gofr', number: '4', name: 'GoFr', title: 'GoFr', room: 'workshop', wood: ['#0a4a52', '#19d3b8'], body: () => <Side job={gofr} title="Safe to run twice" text="Press it, then press it again. Nothing is applied a second time."><Migrate /></Side> },
   { id: 'projects', number: '3', name: 'Projects', title: 'Projects', room: 'arcade', wood: ['#5b1a6b', '#ff3fa4'], body: Projects },
   { id: 'skills', number: '2', name: 'Skills', title: 'Skills', room: 'servers', wood: ['#1d3a55', '#a8e1f5'], body: Skills },
   { id: 'art', number: '1', name: 'Art', title: 'Studio', room: 'studio', wood: ['#a8744a', '#d9a574'], body: Studio },

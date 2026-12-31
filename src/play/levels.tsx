@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { allPulls, education, faze, gofr, internships, me, projects, wins, type Job, type Project } from '../data';
+import { allPulls, cncf, education, faze, gofr, internships, me, projects, wins, type Job, type Project } from '../data';
 import type { Pull } from '../usePulls';
 import { TripGps, LoadTest, PayOnce } from './demos';
 import type { Theme } from './world';
@@ -68,6 +68,7 @@ export const buildLevels = (act: Actions, pulls: Pull[]): Level[] => [
     theme: 'network', name: 'Open source',
     stops: [
       intro(3, 'Open source', 'Fixes and features in projects other people depend on.'),
+      job(cncf),
       job(gofr),
       pullSign('Merged', pulls.filter((p) => p.merged).slice(0, 4)),
       pullSign('Also merged', pulls.filter((p) => p.merged).slice(4, 8)),

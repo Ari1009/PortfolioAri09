@@ -45,8 +45,17 @@ export const faze: Job = {
     'Cut the error in measured trip distance from 10.5% to under 1% on three replayed road-test trips.',
     'Built a Go tool that simulates 1,000 trips at once, about 11,000 GPS points a second. Nothing failed, and 95% of saves took 75 ms or less.',
     'Built GST invoicing with credit notes. Invoice numbers never skip or repeat, tested with 50 requests at the same moment.',
-    'Found why half the GPS readings vanished in a road test: a second service was quietly taking them from the same Redis queue.',
+    'Found why half the GPS readings vanished in a road test: a second copy of the backend was quietly taking them from the same Redis queue.',
     'Built the staff dashboard, where trips update live without refreshing the page. Next.js and TypeScript.',
+  ],
+};
+
+export const cncf: Job = {
+  org: 'Meshery and PipeCD', what: 'Two Cloud Native Computing Foundation projects that help teams run Kubernetes.', best: 'Stopped one oversized item from losing a whole batch of Kubernetes data, and kept excluded Secrets from being sent.', role: 'Open Source Contributor', place: 'Remote', dates: 'Dec 2026',
+  points: [
+    'Meshery lost a whole batch of Kubernetes data if one item was over the 1 MB limit. Now batches are split by size.',
+    'Kept Meshery from sending Secrets the user had left out when Kubernetes is down at startup.',
+    'Fixed a PipeCD update step that reset how traffic was shared between two versions.',
   ],
 };
 
@@ -78,6 +87,7 @@ export const internships: Job[] = [
   },
 ];
 
+export const recentPulls = 'https://github.com/search?q=is%3Apr+is%3Amerged+author%3AAri1009+created%3A%3E2026-12-01+-user%3AAri1009&type=pullrequests';
 export const allPulls = 'https://github.com/search?q=is%3Apr+is%3Amerged+author%3AAri1009&type=pullrequests';
 
 export interface Project { id: string; name: string; kind: string; line: string; /** One caption per picture: id.webp, id-2.webp and so on. */ shots: string[]; /** A recording in public/, with a line that says what it shows. */ video?: [file: string, about: string]; about: string; hard: string; built: string[]; tech: string[]; links: [string, string][] }

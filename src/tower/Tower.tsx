@@ -9,7 +9,8 @@ import { Sky } from './sky';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stops = [{ id: 'roof', number: 'R', name: 'Roof' }, ...floors];
-const jobs = ['work', 'faze', 'gofr', 'burgan', 'ubg']; // all of these count as "Work"
+// Floors that belong to another name in the menu.
+const under: Record<string, string> = { faze: 'work', burgan: 'work', ubg: 'work', gofr: 'open-source' };
 // Where the lift was when the visitor stepped out to another page.
 let kept = 0;
 let keptFloor = '';
@@ -110,7 +111,7 @@ export default function Tower() {
   return (
     <>
       <canvas ref={sky} className="sky" aria-hidden="true" />
-      <Menu at={jobs.includes(stops[at].id) ? 'work' : stops[at].id} ride={rideTo} more={<button onClick={() => list.current?.showModal()} aria-haspopup="dialog" aria-label={`All floors. You are on ${stops[at].name}`}><b>{stops[at].number}</b><Rider floor={at} /></button>} />
+      <Menu at={under[stops[at].id] ?? stops[at].id} ride={rideTo} more={<button onClick={() => list.current?.showModal()} aria-haspopup="dialog" aria-label={`All floors. You are on ${stops[at].name}`}><b>{stops[at].number}</b><Rider floor={at} /></button>} />
       <main className="tower">
         <section id="roof" className="roof">
           <div className="neon">
