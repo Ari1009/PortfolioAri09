@@ -1,10 +1,80 @@
 [
  {
+  "repo": "meshery/meshery-operator",
+  "id": 1060,
+  "title": "[Broker] Advertise a NodePort broker on the node's IP",
+  "merged": false,
+  "date": "2026-12-31"
+ },
+ {
+  "repo": "meshery/meshsync",
+  "id": 883,
+  "title": "[MeshSync] Retry the startup reads when the API server is down",
+  "merged": true,
+  "date": "2026-12-30"
+ },
+ {
+  "repo": "pipe-cd/pipecd",
+  "id": 7965,
+  "title": "Use the first VirtualService when virtualService is not set",
+  "merged": false,
+  "date": "2026-12-30"
+ },
+ {
+  "repo": "OneBusAway/maglev",
+  "id": 2652,
+  "title": "Treat null characters as spaces in search",
+  "merged": false,
+  "date": "2026-12-30"
+ },
+ {
+  "repo": "meshery/meshery",
+  "id": 27367,
+  "title": "[Server] Stop waiting forever when saving an event",
+  "merged": true,
+  "date": "2026-12-30"
+ },
+ {
+  "repo": "meshery/meshsync",
+  "id": 868,
+  "title": "[MeshSync] Keep an unsent add as an add",
+  "merged": true,
+  "date": "2026-12-29"
+ },
+ {
+  "repo": "meshery/meshsync",
+  "id": 865,
+  "title": "[MeshSync] Send a smaller delete when the full one is too big",
+  "merged": true,
+  "date": "2026-12-29"
+ },
+ {
+  "repo": "pipe-cd/pipecd",
+  "id": 7899,
+  "title": "Keep Istio traffic split during multi-cluster primary rollout",
+  "merged": true,
+  "date": "2026-12-29"
+ },
+ {
   "repo": "meshery/meshery",
   "id": 27093,
   "title": "[UI] Fix empty operation when installing from the Adapters page",
-  "merged": false,
-  "date": "2026-12-27"
+  "merged": true,
+  "date": "2026-12-28"
+ },
+ {
+  "repo": "meshery/meshsync",
+  "id": 821,
+  "title": "[MeshSync] Stop retrying live updates that are too big",
+  "merged": true,
+  "date": "2026-12-28"
+ },
+ {
+  "repo": "meshery/meshsync",
+  "id": 818,
+  "title": "[MeshSync] Limit snapshot batches by size",
+  "merged": true,
+  "date": "2026-12-28"
  },
  {
   "repo": "meshery/meshery",
@@ -19,27 +89,6 @@
   "title": "[Server] Clear removed Secret values from the MeshSync database",
   "merged": true,
   "date": "2026-12-26"
- },
- {
-  "repo": "pipe-cd/pipecd",
-  "id": 7899,
-  "title": "Keep Istio traffic split during multi-cluster primary rollout",
-  "merged": false,
-  "date": "2026-12-25"
- },
- {
-  "repo": "meshery/meshsync",
-  "id": 821,
-  "title": "[MeshSync] Stop retrying live updates that are too big",
-  "merged": false,
-  "date": "2026-12-24"
- },
- {
-  "repo": "meshery/meshsync",
-  "id": 818,
-  "title": "[MeshSync] Limit snapshot batches by size",
-  "merged": false,
-  "date": "2026-12-24"
  },
  {
   "repo": "CCExtractor/ccextractor",
@@ -63,18 +112,18 @@
   "date": "2025-07-22"
  },
  {
-  "repo": "gofr-dev/website",
-  "id": 167,
-  "title": "Fix quick links navigation",
-  "merged": true,
-  "date": "2025-06-25"
- },
- {
   "repo": "stdlib-js/stdlib",
   "id": 6527,
   "title": "feat: add support for accessor arrays and refactor `stats/base/stdevwd`",
   "merged": true,
   "date": "2025-07-05"
+ },
+ {
+  "repo": "gofr-dev/website",
+  "id": 167,
+  "title": "Fix quick links navigation",
+  "merged": true,
+  "date": "2025-06-25"
  },
  {
   "repo": "stdlib-js/stdlib",
@@ -91,11 +140,11 @@
   "date": "2024-08-13"
  },
  {
-  "repo": "pinterest/querybook",
-  "id": 1466,
-  "title": "fix: Pin NumPy version to <2.0.0 to avoid breaking changes",
+  "repo": "oppia/oppia",
+  "id": 20351,
+  "title": "fixed #20269 Feedback form allowing more character",
   "merged": true,
-  "date": "2024-06-24"
+  "date": "2024-08-08"
  },
  {
   "repo": "oppia/oppia",
@@ -105,18 +154,18 @@
   "date": "2024-06-27"
  },
  {
+  "repo": "pinterest/querybook",
+  "id": 1466,
+  "title": "fix: Pin NumPy version to <2.0.0 to avoid breaking changes",
+  "merged": true,
+  "date": "2024-06-24"
+ },
+ {
   "repo": "vitessio/vitess",
   "id": 16038,
   "title": "test: Replace t.fatalf with testify require",
   "merged": true,
   "date": "2024-06-14"
- },
- {
-  "repo": "oppia/oppia",
-  "id": 20351,
-  "title": "fixed #20269 Feedback form allowing more character",
-  "merged": true,
-  "date": "2024-08-08"
  },
  {
   "repo": "internetarchive/openlibrary",
