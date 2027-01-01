@@ -120,6 +120,14 @@ export const projects: Project[] = [
     tech: ['Python', 'LiveKit', 'Whisper', 'Ollama', 'FastAPI', 'PostgreSQL', 'Next.js'], links: [['Code', 'https://github.com/Ari1009/Frontdesk']],
   },
   {
+    id: 'heistui', name: 'Heist UI', kind: 'Open-source React components', line: 'Loud, slanted building blocks for websites, and a skill that teaches Claude Code to use them.',
+    shots: ['The demo site', 'The cut-in, for big moments', 'A whole portfolio page, ready to fill in', 'The color wheel turns everything blue'],
+    about: 'Most websites look alike, and AI makes that worse. Heist UI is 26 components and 3 full pages in a loud red and black style, inspired by the menus in Persona 5. One command copies them into your project, and every line is yours to change.',
+    hard: 'People change the components after adding them, and adding more could wipe out their work. The command keeps every file you changed and tells you which ones.',
+    built: ['Claude Code reads a short guide that comes with it, so it uses these pieces instead of drawing its own.', 'Works with a keyboard, fits phones, and calms down for people who prefer less motion.', 'Pick any color on the demo site, and it warns you when text would be hard to read.', 'Tested by installing all of it into new Next.js and Vite projects.'],
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Next.js', 'Radix', 'shadcn'], links: [['Try the demo', 'https://heist-ui.vercel.app'], ['Code', 'https://github.com/Ari1009/heist-ui'], ['npm package', 'https://www.npmjs.com/package/heist-ui']],
+  },
+  {
     id: 'lexisort', name: 'LexiSort', kind: 'AI email inbox', line: 'Sums up your Gmail, drafts replies and finds emails by meaning.',
     shots: ['What LexiSort does', 'A summary and key points for each email', 'The summary sits above the email', 'Dates from emails land in a calendar'],
     about: 'An inbox that sums up each email, sorts it by topic and priority, and lets you search by meaning. Search “travel plans” and it finds the flight booking.',
